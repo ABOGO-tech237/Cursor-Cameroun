@@ -85,3 +85,21 @@ export const partnerRateLimiter = createMemoryRateLimiter({
   limit: 5,
   windowMs: 10 * 60 * 1000,
 });
+
+/**
+ * 30 tentatives de carte / 10 minutes / IP / instance.
+ * Compte les envois avant même qu'une carte valide soit acceptée.
+ */
+export const cardAttemptRateLimiter = createMemoryRateLimiter({
+  limit: 30,
+  windowMs: 10 * 60 * 1000,
+});
+
+/**
+ * 6 cartes enregistrées / 10 minutes / IP / instance.
+ * Seau distinct des tentatives : un envoi invalide ne consomme pas une carte.
+ */
+export const cardStoreRateLimiter = createMemoryRateLimiter({
+  limit: 6,
+  windowMs: 10 * 60 * 1000,
+});

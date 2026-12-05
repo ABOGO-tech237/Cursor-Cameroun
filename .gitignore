@@ -42,3 +42,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# cartes validées en local (PNG + JSON). Le store Blob les remplace en production.
+/data/cards

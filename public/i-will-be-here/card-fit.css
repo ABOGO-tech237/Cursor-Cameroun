@@ -1,0 +1,19 @@
+/* Long names and roles stay in the left column, above the info box.
+   A short name such as the reference card is unchanged: max-width does not wrap it. */
+html,
+body {
+  width: 1080px;
+  height: 1080px;
+  overflow: hidden;
+}
+.vA .nom,
+.vA .role {
+  max-width: 536px;
+  overflow-wrap: break-word;
+}
+.qr small.fit {
+  display: block;
+  max-width: 210px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}

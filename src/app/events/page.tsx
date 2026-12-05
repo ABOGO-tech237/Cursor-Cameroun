@@ -42,6 +42,12 @@ export default async function EventsPage({
             {t("events.title")}
           </h1>
           <p className="text-sm text-text-2">{t("events.intro")}</p>
+          <Link
+            href="/i-will-be-here"
+            className="mt-2 inline-block text-sm text-text-2 underline decoration-border hover:text-text hover:decoration-text"
+          >
+            {t("events.cardLink")}
+          </Link>
         </header>
       </FadeIn>
 

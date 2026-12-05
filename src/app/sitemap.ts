@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/partners",
     "/privacy",
+    "/i-will-be-here",
   ];
   const lastModified = new Date();
 
