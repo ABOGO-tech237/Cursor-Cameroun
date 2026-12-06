@@ -118,6 +118,12 @@ export default async function Home() {
               <p className="mt-1 text-sm text-text-2">
                 {upcoming.length ? t("home.upcomingHintSome") : t("home.upcomingHintNone")}
               </p>
+              <Link
+                href="/i-will-be-here"
+                className="mt-2 inline-block text-sm text-text-2 underline decoration-border hover:text-text hover:decoration-text"
+              >
+                {t("home.cardLink")}
+              </Link>
             </div>
             <Link
               href="/events"

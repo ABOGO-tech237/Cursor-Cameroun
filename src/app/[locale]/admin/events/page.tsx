@@ -4,9 +4,12 @@ import { useState, useEffect } from "react";
 import { type Event } from "@/data/events";
 import { EventForm } from "@/components/admin/EventForm";
 import { FadeIn } from "@/components/FadeIn";
+import { Link } from "@/i18n/navigation";
 import { Plus, Pencil, Trash2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export default function AdminEventsPage() {
+  const tCards = useTranslations("cards.admin");
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -81,6 +84,12 @@ export default function AdminEventsPage() {
             <p className="text-sm text-text-2">
               Gérez les événements de la communauté Cursor Cameroun.
             </p>
+            <Link
+              href="/admin/cards"
+              className="text-sm text-text-2 underline decoration-border hover:text-text hover:decoration-text"
+            >
+              {tCards("nav")}
+            </Link>
           </div>
           <button
             onClick={() => {

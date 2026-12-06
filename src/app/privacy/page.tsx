@@ -127,6 +127,23 @@ export default async function PrivacyPage() {
         </section>
       </FadeIn>
 
+      <FadeIn delay={0.24}>
+        <section className="rounded-xl border border-border bg-surface-1 p-6 md:p-8">
+          <h2 className="text-xl font-semibold tracking-tight text-text">
+            {t("privacy.cardsTitle")}
+          </h2>
+          <p className="mt-3 leading-7 text-text-2">{t("privacy.cardsBody")}</p>
+          <p className="mt-6">
+            <Link
+              href="/i-will-be-here"
+              className="text-sm font-medium text-text underline decoration-border hover:decoration-text"
+            >
+              {t("privacy.backToCards")}
+            </Link>
+          </p>
+        </section>
+      </FadeIn>
+
       <FadeIn delay={0.25}>
         <section className="rounded-xl border border-border bg-surface-1 p-6 md:p-8">
           <h2 className="text-xl font-semibold tracking-tight text-text">
