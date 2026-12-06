@@ -105,7 +105,7 @@ npm run dev      # Serveur de développement (hot reload)
 npm run build    # Build de production
 npm run start    # Lancer le build de production
 npm run lint     # Vérification du code (ESLint)
-npm test         # Tests unitaires (schéma, échappement, débit, envoi)
+npm test         # Tests unitaires (schéma, échappement, débit, envoi, empreinte admin)
 ```
 
 ---
@@ -120,8 +120,9 @@ Copier `.env.example` en `.env`. Le fichier `.env` ne se commite pas. `.env.exam
 | `RESEND_FROM` | Expéditeur vérifié chez Resend, par exemple `Cursor Cameroun <contact@example.com>`. Obligatoire dès qu'une clé est définie. Remplace l'ancien expéditeur codé en dur. |
 | `CONTACT_EMAIL` | Destinataire des messages du formulaire. Le `replyTo` reste l'adresse de la personne qui écrit. |
 | `NEXT_PUBLIC_SITE_URL` | URL publique du site, utilisée par le sitemap et `robots.txt`. |
-| `AUTH_SECRET` | Secret de signature des sessions admin (`src/lib/auth.ts`). |
-| `ADMIN_PASSWORD` | Mot de passe du tableau de bord. Sert aussi de repli si `AUTH_SECRET` est vide. Protège `/admin/cards`. |
+| `AUTH_SECRET` | Secret de signature des sessions admin (`src/lib/auth.ts`). À défaut, `ADMIN_PASSWORD` signe le cookie. |
+| `ADMIN_PASSWORD` | Mot de passe du tableau de bord, en clair. S'il est défini, la connexion l'accepte comme avant. Sert aussi de repli si `AUTH_SECRET` est vide. |
+| `ADMIN_PASSWORD_HASH` | Empreinte scrypt. Vide : on utilise celle du dépôt (`src/lib/auth/default-admin-password-hash.ts`). Une valeur ici la remplace. La connexion réussit si le mot de passe correspond à `ADMIN_PASSWORD` ou à cette empreinte. |
 | `CARD_STORE` | `disk` ou `blob`. Vide : disque en local, Blob dès que `BLOB_STORE_ID` ou `BLOB_READ_WRITE_TOKEN` est présent. |
 | `CARD_DATA_DIR` | Sous-dossier de `data/cards/` (pas un chemin absolu). Défaut : la racine de ce dossier, ignorée par git. |
 | `BLOB_STORE_ID` | Store Vercel Blob privé, posé par l'intégration Blob avec l'accès OIDC. |
@@ -134,6 +135,25 @@ Copier `.env.example` en `.env`. Le fichier `.env` ne se commite pas. `.env.exam
 | `POSTGRES_URL_NON_POOLING` | Alias de la connexion directe (hors pooler). Équivalent de `DATABASE_URL_UNPOOLED`. |
 | `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Cloud name Cloudinary pour l'upload d'images d'événements dans l'admin. L'upload est ignoré si la variable est vide. |
 | `NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET` | Upload preset Cloudinary (non signé). Doit être défini avec le cloud name. Aucun secret ici : la valeur est exposée au navigateur. |
+
+### Mot de passe admin
+
+Le fichier `src/lib/auth/default-admin-password-hash.ts` contient une empreinte scrypt, pas le mot de passe. Dès que ce code est déployé, `/login` (donc `/admin/cards` et le reste de l'admin) accepte :
+
+- `ADMIN_PASSWORD`, si la variable est déjà définie sur le serveur ;
+- le mot de passe qui correspond à `ADMIN_PASSWORD_HASH`, ou à l'empreinte du dépôt si cette variable est vide.
+
+Aucun changement de variable n'est nécessaire sur le VPS pour ce déploiement. Plus tard, on peut y définir `ADMIN_PASSWORD_HASH` : elle remplace l'empreinte commitée. Le cookie de session reste signé par `AUTH_SECRET`, ou par `ADMIN_PASSWORD` si `AUTH_SECRET` est vide : laisser ces variables en place.
+
+Format de l'empreinte : `scrypt$N$r$p$<sel base64>$<empreinte base64>`, avec N=16384, r=8, p=1 et une empreinte de 64 octets. La vérification utilise `crypto.scrypt` et `timingSafeEqual`. Ces paramètres demandent environ 16 Mio ; `maxmem` est passé explicitement, à au moins 32 Mio (OpenSSL refuse un plafond collé à 128·N·r).
+
+Générer une nouvelle empreinte. Le mot de passe est le dernier argument : ne pas le coller dans le dépôt.
+
+```bash
+node -e 'const {scryptSync,randomBytes}=require("node:crypto"); const pw=process.argv[1]; if(!pw){console.error("Indiquer le mot de passe en argument."); process.exit(1)} const N=16384,r=8,p=1,keylen=64; const salt=randomBytes(16); const maxmem=Math.max(32*1024*1024,128*r*(N+p+2)); const hash=scryptSync(pw,salt,keylen,{N,r,p,maxmem}); console.log(`scrypt$${N}$${r}$${p}$${salt.toString("base64")}$${hash.toString("base64")}`)' 'nouveau-mot-de-passe'
+```
+
+Coller la ligne affichée dans `ADMIN_PASSWORD_HASH` sur le serveur, ou remplacer la constante du dépôt puis redéployer.
 
 ### Formulaire de contact
 
@@ -151,7 +171,7 @@ La page `/i-will-be-here` (et `/en/i-will-be-here`) prépare la carte du Grok Bo
 
 En local les fichiers vont dans `data/cards/`. Sur Vercel, créer un store **privé** (`vercel blob create-store cartes-meetup --access private`), le relier au projet, et laisser Vercel poser `BLOB_STORE_ID`. Ne pas ajouter `BLOB_READ_WRITE_TOKEN` pour ce store : l'application lit et écrit avec `access: "private"`. Sans Blob, un déploiement Vercel refuse l'enregistrement (le disque de la fonction n'est pas conservé).
 
-La page `/admin/cards` liste les cartes pour une session ouverte avec `ADMIN_PASSWORD`. Elle propose le téléchargement d'une carte et une archive zip.
+La page `/admin/cards` liste les cartes pour une session admin (`ADMIN_PASSWORD` ou l'empreinte scrypt). Elle propose le téléchargement d'une carte et une archive zip.
 
 Le widget Turnstile doit être créé en mode Invisible dans Cloudflare. La page `/privacy` renvoie vers l'addendum Turnstile, exigé pour ce mode. Elle décrit aussi le formulaire partenaires. Elle contient des mentions **À confirmer** (responsable du traitement, durée de conservation, contact pour la suppression) à valider avant mise en production. Ces mentions ne sont pas remplies dans le dépôt.
 
