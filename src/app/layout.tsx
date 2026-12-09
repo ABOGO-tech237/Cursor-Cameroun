@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     default: "Cursor Cameroun",
   },
   description:
-    "Événements, roadmap territoriale et projets open source de la communauté Cursor Cameroun.",
+    "Événements, roadmap territoriale et projets open source de SpaceXSI for Cameroon, part of The SpaceXSI Community.",
   icons: {
     icon: [
       {

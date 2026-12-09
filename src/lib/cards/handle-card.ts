@@ -66,7 +66,7 @@ function formValue(form: FormData, key: string) {
 
 /**
  * `POST /api/cards` : garde publique (débit, honeypot, Turnstile), schéma Zod,
- * puis PNG conservé sur disque en local ou dans Vercel Blob en production.
+ * puis PNG conservé sur le disque du serveur, ou dans un store Blob si celui-ci est configuré.
  */
 export async function handleCardPost(
   request: Request,

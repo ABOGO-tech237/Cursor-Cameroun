@@ -1,5 +1,5 @@
 import { getTranslations, getLocale } from "next-intl/server";
-import { getEvents } from "@/data/events";
+import { getEvents, localizeEvent } from "@/data/events";
 import { GalleryGrid, type GalleryPhoto } from "@/components/GalleryGrid";
 import { FadeIn } from "@/components/FadeIn";
 
@@ -33,7 +33,7 @@ export default async function GalleryPage({
   const filter = typeof sp.event === "string" ? sp.event : "all";
   const dateFilter = typeof sp.date === "string" ? sp.date : "all";
 
-  const allEvents = await getEvents();
+  const allEvents = (await getEvents()).map((event) => localizeEvent(event, locale));
   const photos: GalleryPhoto[] = allEvents.flatMap((e) =>
     (e.gallery ?? []).map((g) => ({
       src: g.src,

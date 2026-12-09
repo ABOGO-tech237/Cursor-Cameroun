@@ -1,6 +1,7 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { LINKS } from "@/data/links";
-import { getEvents } from "@/data/events";
+import { getEvents, localizeEvent } from "@/data/events";
+import { team } from "@/data/team";
 import { FadeIn, FadeInStagger } from "@/components/FadeIn";
 
 export async function generateMetadata() {
@@ -17,7 +18,8 @@ export async function generateMetadata() {
 
 export default async function CommunityPage() {
   const t = await getTranslations();
-  const events = await getEvents();
+  const locale = await getLocale();
+  const events = (await getEvents()).map((event) => localizeEvent(event, locale));
   const projects = Array.from(
     new Map(
       events.flatMap((e) => e.projects ?? [])
@@ -51,6 +53,23 @@ export default async function CommunityPage() {
         </section>
       </FadeIn>
 
+      <FadeIn delay={0.15}>
+        <section className="rounded-lg border border-border bg-surface-1 p-8">
+          <h2 className="text-lg font-semibold text-text">{t("community.teamTitle")}</h2>
+          <p className="mt-3 text-sm leading-7 text-text-2">{t("community.teamLead")}</p>
+          <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {team.map((member) => (
+              <li key={member.name} className="rounded-md border border-border bg-bg-2 p-4">
+                <p className="text-sm font-medium text-text">{member.name}</p>
+                <p className="mt-1 text-sm text-text-2">
+                  {locale === "en" ? member.roleEn || member.role : member.role}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </FadeIn>
+
       <FadeInStagger className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <FadeIn>
           <div className="h-full rounded-lg border border-border bg-surface-1 p-8">
@@ -68,14 +87,6 @@ export default async function CommunityPage() {
                 rel="noreferrer"
               >
                 {t("community.groupWhatsapp")}
-              </a>
-              <a
-                className="inline-flex items-center justify-center rounded-md border border-border bg-surface-1 px-4 py-2 text-sm font-medium text-text hover:bg-surface-2"
-                href={LINKS.luma}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {t("community.luma")}
               </a>
               <a
                 className="inline-flex items-center justify-center rounded-md border border-border bg-surface-1 px-4 py-2 text-sm font-medium text-text hover:bg-surface-2"
@@ -98,13 +109,13 @@ export default async function CommunityPage() {
               <li>
                 <a
                   className="font-medium text-text underline decoration-border hover:decoration-text"
-                  href={LINKS.githubOrg}
+                  href={LINKS.github}
                   target="_blank"
                   rel="noreferrer"
                 >
                   {t("community.orgGithub")}
                 </a>
-                <div className="mt-1 text-xs text-text-2">{LINKS.githubOrg}</div>
+                <div className="mt-1 text-xs text-text-2">{LINKS.github}</div>
               </li>
               <li>
                 <a
@@ -127,17 +138,6 @@ export default async function CommunityPage() {
                   {t("community.linkedin")}
                 </a>
                 <div className="mt-1 text-xs text-text-2">{LINKS.linkedin}</div>
-              </li>
-              <li>
-                <a
-                  className="font-medium text-text underline decoration-border hover:decoration-text"
-                  href={LINKS.luma}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {t("community.luma")}
-                </a>
-                <div className="mt-1 text-xs text-text-2">{LINKS.luma}</div>
               </li>
             </ul>
           </div>

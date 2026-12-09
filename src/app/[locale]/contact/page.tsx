@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { ContactForm } from "@/components/ContactForm";
 import { Mail, MessageSquare, MapPin } from "lucide-react";
+import { LINKS } from "@/data/links";
 import { FadeIn, FadeInStagger } from "@/components/FadeIn";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -42,15 +43,20 @@ export default async function ContactPage() {
                   <Mail size={20} />
                 </div>
                 <div>
-                  <h3 className="font-medium text-text">{t("contact.channelEmail")}</h3>
-                  <p className="text-sm text-text-2">hello@cursor-cameroun.org</p>
+                  <h3 className="font-medium text-text">{t("contact.channelWrite")}</h3>
+                  <p className="text-sm text-text-2">{t("contact.noPublicEmail")}</p>
                 </div>
               </div>
             </div>
           </FadeIn>
 
           <FadeIn>
-            <div className="rounded-xl border border-border bg-surface-1 p-6 transition-transform hover:scale-[1.02]">
+            <a
+              href={LINKS.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl border border-border bg-surface-1 p-6 transition-transform hover:scale-[1.02]"
+            >
               <div className="flex items-center gap-4">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-text/5 text-text">
                   <MessageSquare size={20} />
@@ -60,7 +66,7 @@ export default async function ContactPage() {
                   <p className="text-sm text-text-2">{t("contact.whatsappHint")}</p>
                 </div>
               </div>
-            </div>
+            </a>
           </FadeIn>
 
           <FadeIn>

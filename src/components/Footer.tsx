@@ -21,10 +21,10 @@ export function Footer() {
               {t("footer.description")}
             </p>
             <div className="flex items-center gap-4">
-              <a href={LINKS.githubOrg} target="_blank" rel="noreferrer" className="p-2 rounded-full bg-surface-2 text-text-2 hover:text-text hover:bg-border transition-all">
+              <a href={LINKS.github} target="_blank" rel="noreferrer" aria-label={t("footer.github")} className="p-2 rounded-full bg-surface-2 text-text-2 hover:text-text hover:bg-border transition-all">
                 <Code size={18} />
               </a>
-              <a href={LINKS.whatsapp} target="_blank" rel="noreferrer" className="p-2 rounded-full bg-surface-2 text-text-2 hover:text-text hover:bg-border transition-all">
+              <a href={LINKS.whatsapp} target="_blank" rel="noreferrer" aria-label={t("footer.whatsapp")} className="p-2 rounded-full bg-surface-2 text-text-2 hover:text-text hover:bg-border transition-all">
                 <MessageCircle size={18} />
               </a>
               {/* Add other social links if available in LINKS */}
@@ -58,7 +58,7 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-3 text-sm text-text-2">
                 <Globe size={18} className="shrink-0 text-text" />
-                <span>cursor-cameroun.org</span>
+                <a href={LINKS.site} className="hover:text-text">cursor-cameroun.com</a>
               </div>
             </div>
           </div>

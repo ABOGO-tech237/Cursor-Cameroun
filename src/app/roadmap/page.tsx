@@ -1,6 +1,6 @@
-import { getTranslations } from "next-intl/server";
-import { getEvents } from "@/data/events";
-import { CITY_POINTS, GOALS_2026 } from "@/data/roadmap";
+import { getLocale, getTranslations } from "next-intl/server";
+import { countsInTotals, getEvents, localizeEvent } from "@/data/events";
+import { GOAL_TARGETS_2026, cityPointsForEvents } from "@/data/roadmap";
 import { RoadmapMapSection } from "@/components/RoadmapMapSection";
 import { FadeIn, FadeInStagger } from "@/components/FadeIn";
 import { RoadmapFilters } from "@/components/RoadmapFilters";
@@ -32,13 +32,15 @@ export default async function RoadmapPage({
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const t = await getTranslations();
+  const locale = await getLocale();
   const sp = (await searchParams) ?? {};
   const selectedCityId = typeof sp.city === "string" ? sp.city : null;
 
   const allEvents = await getEvents();
+  const points = cityPointsForEvents(allEvents);
   const statusFilter = typeof sp.status === "string" ? sp.status : "all";
 
-  const selectedCity = CITY_POINTS.find((c) => c.id === selectedCityId) ?? null;
+  const selectedCity = points.find((c) => c.id === selectedCityId) ?? null;
   const cityName = selectedCity?.name ?? null;
   const cityEvents = cityName
     ? allEvents.filter((e) => e.city === cityName)
@@ -61,7 +63,7 @@ export default async function RoadmapPage({
 
       {/* Mobile: Map on top */}
       <div className="block md:hidden h-[45vh] min-h-[280px] w-full rounded-lg overflow-hidden shadow-md border border-border">
-        <RoadmapMapSection points={CITY_POINTS} selectedCityId={selectedCityId} />
+        <RoadmapMapSection points={points} selectedCityId={selectedCityId} />
       </div>
 
       <div className="flex flex-col md:flex-row gap-6 md:h-[75vh] md:min-h-[600px] md:overflow-hidden">
@@ -76,7 +78,9 @@ export default async function RoadmapPage({
                 </h2>
                 {cityEvents.length ? (
                   <ul className="mt-3 space-y-2 text-sm">
-                    {cityEvents.map((e) => (
+                    {cityEvents.map((event) => {
+                      const e = localizeEvent(event, locale);
+                      return (
                       <li key={e.slug} className="rounded-md border border-border bg-bg-2 p-3">
                         <div className="flex items-start justify-between gap-3">
                           <div className="font-medium text-text">{e.name}</div>
@@ -92,7 +96,8 @@ export default async function RoadmapPage({
                           </a>
                         </div>
                       </li>
-                    ))}
+                      );
+                    })}
                   </ul>
                 ) : (
                   <p className="mt-2 text-sm text-text-2">
@@ -113,7 +118,9 @@ export default async function RoadmapPage({
               <RoadmapFilters current={statusFilter} />
 
               <FadeInStagger className="mt-3 space-y-2">
-                {timeline.length ? timeline.map((e) => (
+                {timeline.length ? timeline.map((event) => {
+                  const e = localizeEvent(event, locale);
+                  return (
                   <FadeIn key={e.slug}>
                     <a
                       href={`/events/${e.slug}`}
@@ -131,7 +138,8 @@ export default async function RoadmapPage({
                       </div>
                     </a>
                   </FadeIn>
-                )) : (
+                  );
+                }) : (
                   <p className="py-4 text-center text-xs text-text-2">{t("roadmap.cityEventsEmpty")}</p>
                 )}
               </FadeInStagger>
@@ -144,26 +152,46 @@ export default async function RoadmapPage({
                 {t("roadmap.progressTitle")}
               </h2>
               <div className="mt-4 space-y-3">
-                {GOALS_2026.map((g) => {
-                  const p = percent(g.current, g.target);
-                  return (
-                    <div key={g.label} className="space-y-1.5">
+                {[
+                  {
+                    id: "cities",
+                    label: t("roadmap.goals.cities"),
+                    value: `${points.filter((city) => (city.events ?? 0) > 0).length} / ${GOAL_TARGETS_2026.cities}`,
+                    ratio: percent(
+                      points.filter((city) => (city.events ?? 0) > 0).length,
+                      GOAL_TARGETS_2026.cities,
+                    ),
+                  },
+                  {
+                    id: "events",
+                    label: t("roadmap.goals.events"),
+                    value: `${allEvents.filter((event) => countsInTotals(event) && event.status !== "upcoming").length} / ${GOAL_TARGETS_2026.events}`,
+                    ratio: percent(
+                      allEvents.filter((event) => countsInTotals(event) && event.status !== "upcoming").length,
+                      GOAL_TARGETS_2026.events,
+                    ),
+                  },
+                  {
+                    id: "members",
+                    label: t("roadmap.goals.members"),
+                    value: t("roadmap.goals.membersValue"),
+                    ratio: 100,
+                  },
+                ].map((goal) => (
+                    <div key={goal.id} className="space-y-1.5">
                       <div className="flex items-center justify-between gap-3 text-xs">
-                        <span className="font-medium text-text">{g.label}</span>
-                        <span className="text-text-2">
-                          {g.current} / {g.target} · {p}%
-                        </span>
+                        <span className="font-medium text-text">{goal.label}</span>
+                        <span className="text-text-2">{goal.value}</span>
                       </div>
                       <div className="h-1.5 w-full overflow-hidden rounded-full border border-border bg-bg-2">
                         <div
                           className="h-full bg-text transition-all duration-1000"
-                          style={{ width: `${p}%` }}
+                          style={{ width: `${goal.ratio}%` }}
                           aria-hidden
                         />
                       </div>
                     </div>
-                  );
-                })}
+                ))}
               </div>
             </div>
           </FadeIn>
@@ -172,7 +200,7 @@ export default async function RoadmapPage({
         {/* Right Panel: Map — Desktop only */}
         <FadeIn direction="right" className="hidden md:block flex-1 h-full min-h-[400px]">
           <div className="h-full w-full rounded-lg overflow-hidden shadow-md">
-            <RoadmapMapSection points={CITY_POINTS} selectedCityId={selectedCityId} />
+            <RoadmapMapSection points={points} selectedCityId={selectedCityId} />
           </div>
         </FadeIn>
       </div>

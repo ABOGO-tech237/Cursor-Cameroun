@@ -197,7 +197,7 @@ export default function DynamicMap({
               <span className="font-medium text-[13px]">{marker.name}</span>
               {marker.kind === "active" ? (
                 <span className="text-[11px] opacity-80">
-                  {t("map.eventsCount", { count: marker.events ?? 0 })} · {t("map.membersCount", { count: marker.members ?? 0 })}
+                  {t("map.eventsCount", { count: marker.events ?? 0 })}
                 </span>
               ) : (
                 <span className="text-[11px] opacity-80">{t("map.statusTarget")}</span>

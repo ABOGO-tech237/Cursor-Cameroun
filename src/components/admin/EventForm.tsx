@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { type Event } from "@/data/events";
+import { statusFromDates, type Event } from "@/data/event-facts";
 import { Plus, Trash2 } from "lucide-react";
 
 const eventSchema = z.object({
@@ -17,8 +17,6 @@ const eventSchema = z.object({
   city: z.string().min(2, "City is required"),
   venue: z.string().optional(),
   shortDescription: z.string().min(10, "Description must be at least 10 characters"),
-  participants: z.coerce.number().optional(),
-  status: z.enum(["upcoming", "past", "ongoing"]),
   lumaUrl: z.string().url().optional().or(z.literal("")),
   gallery: z.array(z.object({
     src: z.string().min(1, "Source is required"),
@@ -58,8 +56,6 @@ export function EventForm({ initialData, onSubmit, onCancel, isSubmitting }: Eve
           endDateISO: initialData.endDateISO || initialData.dateISO || "",
         }
       : {
-          status: "upcoming",
-          participants: 0,
           gallery: [],
           startDateISO: "",
           endDateISO: "",
@@ -105,7 +101,13 @@ export function EventForm({ initialData, onSubmit, onCancel, isSubmitting }: Eve
 
   return (
     <form
-      onSubmit={handleSubmit((data) => onSubmit({ ...data, dateISO: data.startDateISO }))}
+      onSubmit={handleSubmit((data) =>
+        onSubmit({
+          ...data,
+          dateISO: data.startDateISO,
+          status: statusFromDates(data.startDateISO, data.endDateISO) ?? "upcoming",
+        }),
+      )}
       className="flex flex-col gap-6"
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -113,7 +115,7 @@ export function EventForm({ initialData, onSubmit, onCancel, isSubmitting }: Eve
           <label className="text-xs font-medium text-text-2">Slug</label>
           <input
             {...register("slug")}
-            placeholder="cafe-cursor-yaounde-02"
+            placeholder="grok-bot-meetup-douala"
             className="rounded-md border border-border bg-surface-1 px-3 py-2 text-sm text-text focus:outline-none focus:ring-1 focus:ring-ring"
           />
           {errors.slug && <span className="text-[10px] text-text-2">{errors.slug.message as string}</span>}
@@ -188,30 +190,16 @@ export function EventForm({ initialData, onSubmit, onCancel, isSubmitting }: Eve
 
         <div className="flex flex-col gap-1">
           <label className="text-xs font-medium text-text-2">Statut</label>
-          <select
-            {...register("status")}
-            className="rounded-md border border-border bg-surface-1 px-3 py-2 text-sm text-text focus:outline-none focus:ring-1 focus:ring-ring"
-          >
-            <option value="upcoming">À venir</option>
-            <option value="ongoing">En cours</option>
-            <option value="past">Passé</option>
-          </select>
-        </div>
-
-        <div className="flex flex-col gap-1">
-          <label className="text-xs font-medium text-text-2">Participants</label>
-          <input
-            type="number"
-            {...register("participants")}
-            className="rounded-md border border-border bg-surface-1 px-3 py-2 text-sm text-text focus:outline-none focus:ring-1 focus:ring-ring"
-          />
+          <p className="rounded-md border border-border bg-surface-1 px-3 py-2 text-sm text-text-2">
+            Calculé à l&apos;enregistrement, d&apos;après les dates, à l&apos;heure de Douala.
+          </p>
         </div>
 
         <div className="flex flex-col gap-1">
           <label className="text-xs font-medium text-text-2">Luma URL</label>
           <input
             {...register("lumaUrl")}
-            placeholder="https://lu.ma/..."
+            placeholder="https://luma.com/..."
             className="rounded-md border border-border bg-surface-1 px-3 py-2 text-sm text-text focus:outline-none focus:ring-1 focus:ring-ring"
           />
           {errors.lumaUrl && <span className="text-[10px] text-text-2">{errors.lumaUrl.message as string}</span>}

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { partners, type Partner } from "@/data/partners";
 import { displayablePartnerLogo, publicFileSize } from "@/lib/partners/logo";
 import { PARTNER_OFFERS, type PartnerOffer } from "@/lib/schemas/partner";
@@ -41,6 +41,7 @@ function PartnerLogo({ src }: { src: string }) {
 
 export async function PartnerDirectory() {
   const t = await getTranslations("partners");
+  const locale = await getLocale();
   const visit = t("visit");
   const offerLabel = (offer: PartnerOffer) => t(`offerNames.${offer}`);
   const published = partners.map((partner) => ({
@@ -62,7 +63,7 @@ export async function PartnerDirectory() {
         <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
           {published.map(({ partner, logoSrc }) => (
             <li key={partner.name}>
-              <PartnerCard partner={partner} logoSrc={logoSrc} visit={visit} offerLabel={offerLabel} />
+              <PartnerCard partner={partner} logoSrc={logoSrc} visit={visit} offerLabel={offerLabel} locale={locale} />
             </li>
           ))}
         </ul>
@@ -76,20 +77,22 @@ function PartnerCard({
   logoSrc,
   visit,
   offerLabel,
+  locale,
 }: {
   partner: Partner;
   logoSrc: string | null;
   visit: string;
   offerLabel: (offer: PartnerOffer) => string;
+  locale: string;
 }) {
+  const place = [partner.city, partner.sector].filter(Boolean).join(" · ");
+  const note = locale === "en" ? partner.noteEn || partner.note : partner.note;
   return (
     <article className="flex flex-col rounded-xl border border-border bg-surface-1 p-6">
       {logoSrc ? <PartnerLogo src={logoSrc} /> : null}
       <h3 className="text-base font-semibold text-text">{partner.name}</h3>
-      <p className="mt-1 text-sm text-text-2">
-        {partner.city}
-        {partner.sector ? ` · ${partner.sector}` : ""}
-      </p>
+      {place ? <p className="mt-1 text-sm text-text-2">{place}</p> : null}
+      {note ? <p className="mt-2 text-sm leading-6 text-text-2">{note}</p> : null}
       {partner.offers.length > 0 ? (
         <ul className="mt-4 flex flex-wrap gap-2">
           {partner.offers.map((offer) => (

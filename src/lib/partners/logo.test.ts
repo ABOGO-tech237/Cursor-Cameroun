@@ -19,8 +19,24 @@ const authorized = {
 };
 
 describe("partner logos", () => {
-  it("la vitrine livrée est vide", () => {
-    assert.deepEqual(partners, []);
+  it("publie les partenaires confirmés, sans logo", () => {
+    assert.deepEqual(
+      partners.map((partner) => partner.name),
+      [
+        "Kratos Pay",
+        "KmerHosting",
+        "ITSS",
+        "O'Botama",
+        "IndabaX Cameroon",
+        "Opus Krypto",
+        "MAXA Tech Solutions",
+        "Crafti Studio",
+      ],
+    );
+    for (const partner of partners) {
+      assert.equal(partner.logoAuthorization, "");
+      assert.equal(displayablePartnerLogo(partner, publicFileSize), null);
+    }
   });
 
   it("n'affiche rien sans autorisation, même si un fichier est indiqué", () => {

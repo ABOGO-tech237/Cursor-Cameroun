@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 /**
- * Lockup horizontal officiel, octets non modifiés.
+ * Lockup horizontal, octets non modifiés.
  * Source : https://cursor.com/brand
  * Archive : https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/brand/cursor-brand-assets.zip
  * La page indique : 2D par défaut, 2.5D pour les applications plus grandes,
@@ -20,7 +20,7 @@ const LOCKUPS = {
 
 type BrandLockupProps = {
   variant?: keyof typeof LOCKUPS;
-  /** Hauteur d'affichage. Le viewBox officiel est 2238.7 × 532.09. */
+  /** Hauteur d'affichage. Le viewBox du fichier est 2238.7 × 532.09. */
   height?: number;
   priority?: boolean;
 };

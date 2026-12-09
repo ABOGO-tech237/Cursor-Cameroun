@@ -11,7 +11,8 @@
     "verify:card": "node scripts/verify-card.mjs",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
-    "db:seed": "tsx scripts/seed.ts"
+    "db:seed": "tsx scripts/sync-events.ts",
+    "db:sync": "tsx scripts/sync-events.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

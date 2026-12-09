@@ -1,11 +1,11 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { AnimatedNumber } from "@/components/AnimatedNumber";
 import { BrandLockup } from "@/components/BrandLockup";
 import { CameroonMap } from "@/components/CameroonMap";
 import { LINKS } from "@/data/links";
-import { getPastEvents, getUpcomingEvents } from "@/data/events";
-import { CITY_POINTS } from "@/data/roadmap";
+import { countsInTotals, getEvents, localizeEvent } from "@/data/events";
+import { cityPointsForEvents } from "@/data/roadmap";
 
 function formatEventDateRange(startDateISO: string, endDateISO: string) {
   return startDateISO === endDateISO ? startDateISO : `${startDateISO} → ${endDateISO}`;
@@ -25,16 +25,20 @@ export async function generateMetadata() {
 
 export default async function Home() {
   const t = await getTranslations();
-  const [upcomingAll, pastAll] = await Promise.all([
-    getUpcomingEvents(),
-    getPastEvents(),
-  ]);
-  const upcoming = upcomingAll.slice(0, 3);
-  const past = pastAll.slice(0, 2);
-
-  const members = CITY_POINTS.reduce((acc, c) => acc + (c.members ?? 0), 0);
-  const eventsCount = upcoming.length + pastAll.length;
-  const citiesCovered = CITY_POINTS.filter((c) => c.kind === "active").length;
+  const locale = await getLocale();
+  const all = await getEvents();
+  const upcoming = all
+    .filter((event) => event.status === "upcoming")
+    .sort((a, b) => a.startDateISO.localeCompare(b.startDateISO))
+    .slice(0, 3);
+  const past = all
+    .filter((event) => event.status === "past")
+    .sort((a, b) => b.endDateISO.localeCompare(a.endDateISO))
+    .slice(0, 2);
+  const counted = all.filter(countsInTotals);
+  const points = cityPointsForEvents(counted);
+  const eventsCount = counted.length;
+  const citiesCovered = points.filter((city) => (city.events ?? 0) > 0).length;
 
   return (
     <div className="flex flex-col gap-16">
@@ -64,9 +68,7 @@ export default async function Home() {
 
           <div className="relative z-[1] mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="rounded-lg border border-border bg-surface-1 p-5">
-              <div className="text-2xl font-semibold text-text">
-                <AnimatedNumber value={members} />
-              </div>
+              <div className="text-2xl font-semibold text-text">{t("home.statsMembersValue")}</div>
               <div className="mt-1 text-sm text-text-2">{t("home.statsMembers")}</div>
             </div>
             <div className="rounded-lg border border-border bg-surface-1 p-5">
@@ -106,7 +108,7 @@ export default async function Home() {
             </div>
           </div>
 
-          <CameroonMap points={CITY_POINTS} />
+          <CameroonMap points={points} />
         </section>
 
       <section className="motion-rise" style={{ animationDelay: "140ms" }}>
@@ -116,7 +118,9 @@ export default async function Home() {
                 {t("home.sectionNextEventsTitle")}
               </h2>
               <p className="mt-1 text-sm text-text-2">
-                {upcoming.length ? t("home.upcomingHintSome") : t("home.upcomingHintNone")}
+                {upcoming.length
+                  ? t("home.upcomingHintSome", { count: upcoming.length })
+                  : t("home.upcomingHintNone")}
               </p>
               <Link
                 href="/i-will-be-here"
@@ -134,7 +138,9 @@ export default async function Home() {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {upcoming.map((e) => (
+            {upcoming.map((event) => {
+              const e = localizeEvent(event, locale);
+              return (
               <div
                 key={e.slug}
                 className="rounded-lg border border-border bg-surface-1 p-6 hover:bg-surface-2"
@@ -147,7 +153,6 @@ export default async function Home() {
                 </div>
                 <p className="mt-2 text-sm text-text-2">
                   {e.city} · {formatEventDateRange(e.startDateISO, e.endDateISO)}
-                  {e.participants ? ` · ${e.participants} ${t("events.participants")}` : ""}
                 </p>
                 <p className="mt-4 text-sm leading-6 text-text">{e.shortDescription}</p>
                 <div className="mt-5 flex gap-2">
@@ -169,7 +174,8 @@ export default async function Home() {
                   ) : null}
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
@@ -178,7 +184,9 @@ export default async function Home() {
             {t("home.sectionPastHighlightsTitle")}
           </h2>
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {past.map((e) => (
+            {past.map((event) => {
+              const e = localizeEvent(event, locale);
+              return (
               <div
                 key={e.slug}
                 className="rounded-lg border border-border bg-surface-1 p-6 hover:bg-surface-2"
@@ -191,7 +199,6 @@ export default async function Home() {
                 </div>
                 <p className="mt-2 text-sm text-text-2">
                   {e.city} · {formatEventDateRange(e.startDateISO, e.endDateISO)}
-                  {e.participants ? ` · ${e.participants} ${t("events.participants")}` : ""}
                 </p>
                 <p className="mt-4 text-sm leading-6 text-text">{e.shortDescription}</p>
                 <div className="mt-5">
@@ -203,7 +210,8 @@ export default async function Home() {
                   </Link>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
