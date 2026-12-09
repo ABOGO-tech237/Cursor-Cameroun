@@ -41,6 +41,7 @@ export function Footer() {
               <Link href="/roadmap" className="text-sm text-text-2 hover:text-text transition-colors">{t("nav.roadmap")}</Link>
               <Link href="/community" className="text-sm text-text-2 hover:text-text transition-colors">{t("nav.community")}</Link>
               <Link href="/partners" className="text-sm text-text-2 hover:text-text transition-colors">{t("nav.partners")}</Link>
+              <a href={LINKS.luma} target="_blank" rel="noreferrer" className="text-sm text-text-2 hover:text-text transition-colors">{t("community.luma")}</a>
             </nav>
           </div>
 

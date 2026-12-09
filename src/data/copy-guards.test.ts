@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
+import { LINKS } from "./links";
 
 const ROOT = process.cwd();
 const SKIP_DIRS = new Set(["node_modules", ".next", ".git"]);
@@ -43,5 +44,10 @@ describe("mots interdits dans le contenu du site", () => {
       return found.length ? [`${path.relative(ROOT, file)}: ${found.join(", ")}`] : [];
     });
     assert.deepEqual(problems, []);
+  });
+
+  it("pointe le calendrier Luma vers l'adresse cursor-yaounde-cameroon", () => {
+    assert.equal(LINKS.luma, "https://luma.com/cursor-yaounde-cameroon");
+    assert.equal(/spacexai/i.test(LINKS.luma), false);
   });
 });

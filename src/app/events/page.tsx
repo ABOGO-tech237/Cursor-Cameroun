@@ -4,6 +4,7 @@ import { formatEventSchedule, getOngoingEvents, getPastEvents, getUpcomingEvents
 import { FadeIn, FadeInStagger } from "@/components/FadeIn";
 import Image from "next/image";
 import { MapPin } from "lucide-react";
+import { LINKS } from "@/data/links";
 
 export async function generateMetadata() {
   const t = await getTranslations();
@@ -42,12 +43,22 @@ export default async function EventsPage({
             {t("events.title")}
           </h1>
           <p className="text-sm text-text-2">{t("events.intro")}</p>
-          <Link
-            href="/i-will-be-here"
-            className="mt-2 inline-block text-sm text-text-2 underline decoration-border hover:text-text hover:decoration-text"
-          >
-            {t("events.cardLink")}
-          </Link>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            <Link
+              href="/i-will-be-here"
+              className="text-sm text-text-2 underline decoration-border hover:text-text hover:decoration-text"
+            >
+              {t("events.cardLink")}
+            </Link>
+            <a
+              href={LINKS.luma}
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm text-text-2 underline decoration-border hover:text-text hover:decoration-text"
+            >
+              {t("community.luma")}
+            </a>
+          </div>
         </header>
       </FadeIn>
 

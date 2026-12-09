@@ -3,5 +3,6 @@ export const LINKS = {
   github: "https://github.com/ABOGO-tech237/Cursor-Cameroun",
   linkedin: "https://www.linkedin.com/company/cursor-community-cameroon",
   site: "https://cursor-cameroun.com",
+  luma: "https://luma.com/cursor-yaounde-cameroon",
 };
 
