@@ -2,7 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getEvent } from "@/data/events";
+import { formatEventSchedule, getEvent, localizeEvent } from "@/data/events";
 import { MapPin } from "lucide-react";
 
 export default async function EventDetailPage({
@@ -13,19 +13,10 @@ export default async function EventDetailPage({
   const t = await getTranslations();
   const locale = await getLocale();
   const { slug } = await params;
-  const event = await getEvent(slug);
-  if (!event) notFound();
-
-  const startDate = new Date(event.startDateISO);
-  const endDate = new Date(event.endDateISO);
-  const monthShort = new Intl.DateTimeFormat(locale, { month: "short" }).format(startDate).toUpperCase();
-  const day = startDate.getDate().toString();
-  const startFullDate = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(startDate);
-  const endFullDate = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(endDate);
-  const fullDate =
-    event.startDateISO === event.endDateISO
-      ? startFullDate
-      : `${startFullDate} → ${endFullDate}`;
+  const stored = await getEvent(slug);
+  if (!stored) notFound();
+  const event = localizeEvent(stored, locale);
+  const { monthShort, day, fullDate, time } = formatEventSchedule(event, locale);
 
   return (
     <div className="flex flex-col gap-10">
@@ -59,9 +50,7 @@ export default async function EventDetailPage({
               </div>
               <div className="flex flex-col justify-center py-1">
                 <span className="text-base font-semibold text-text capitalize">{fullDate}</span>
-                <span className="text-sm text-text-2">
-                  {event.startTime && event.endTime ? `${event.startTime} - ${event.endTime}` : event.startTime || event.endTime || ""}
-                </span>
+                <span className="text-sm text-text-2">{time}</span>
               </div>
             </div>
 
@@ -82,11 +71,6 @@ export default async function EventDetailPage({
           <p className="max-w-3xl text-sm leading-7 text-text-2">
             {event.shortDescription}
           </p>
-        {event.participants ? (
-          <p className="mt-2 text-sm text-text-2">
-            {event.participants} {t("events.participants")}
-          </p>
-        ) : null}
         <div className="mt-6 flex flex-wrap gap-2">
           <Link
             href="/events"
@@ -125,8 +109,8 @@ export default async function EventDetailPage({
             {t("events.detailProgram")}
           </h2>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-text-2">
-            {event.program.map((line) => (
-              <li key={line}>{line}</li>
+            {event.program.map((line, index) => (
+              <li key={`${index}-${line}`}>{line}</li>
             ))}
           </ul>
         </section>
@@ -162,14 +146,23 @@ export default async function EventDetailPage({
           <ul className="mt-4 space-y-2 text-sm">
             {event.links.map((l) => (
               <li key={l.href}>
-                <a
-                  className="font-medium text-text underline decoration-border hover:decoration-text"
-                  href={l.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {l.label}
-                </a>
+                {l.href.startsWith("/") ? (
+                  <Link
+                    className="font-medium text-text underline decoration-border hover:decoration-text"
+                    href={l.href as "/i-will-be-here"}
+                  >
+                    {l.label}
+                  </Link>
+                ) : (
+                  <a
+                    className="font-medium text-text underline decoration-border hover:decoration-text"
+                    href={l.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {l.label}
+                  </a>
+                )}
               </li>
             ))}
           </ul>

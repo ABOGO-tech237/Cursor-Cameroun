@@ -1,33 +1,170 @@
 [
   {
-    "slug": "cafe-cursor-yaounde-01",
-    "name": "Café Cursor · Yaoundé #02",
-    "dateISO": "2026-06-17",
-    "startDateISO": "2026-06-17",
-    "endDateISO": "2026-06-17",
+    "slug": "cafe-cursor-yaounde-00",
+    "name": "Café Cursor Yaoundé",
+    "dateISO": "2026-04-18",
+    "startDateISO": "2026-04-18",
+    "endDateISO": "2026-04-18",
+    "startTime": "17:00",
+    "endTime": "20:00",
     "city": "Yaoundé",
-    "venue": "Lieu à confirmer",
-    "shortDescription": "Découverte de Cursor, setup, workflows et mini-défis en binôme.",
-    "participants": 50,
+    "venue": "La Maison du Café",
+    "shortDescription": "Coworking, networking et construction de projets avec Grok Build, à La Maison du Café.",
     "status": "past",
-    "lumaUrl": "https://lu.ma/cursor-cameroun-01",
-    "program": [
-      "Accueil & setup",
-      "Démos Cursor (prompts, agents, refactors)",
-      "Mini hack: page landing en 45 minutes",
-      "Partage projets & networking"
+    "lumaUrl": "https://luma.com/fmolygtx",
+    "about": "Le samedi 18 avril 2026, Café Cursor Yaoundé a réuni des développeurs à La Maison du Café, avenue de l'Indépendance. L'après-midi mêlait coworking, networking et construction de projets, avec Grok Build (Cursor) comme outil principal. C'est le premier événement Cursor organisé au Cameroun.",
+    "coverImage": "/gallery/events/cafe-cursor-yaounde-2026-04-coworking-ordinateurs.webp",
+    "gallery": [
+      {
+        "src": "/gallery/events/cafe-cursor-yaounde-2026-04-coworking-ordinateurs.webp",
+        "alt": "Personnes au travail sur leurs ordinateurs, bannière Cursor, Café Cursor Yaoundé",
+        "caption": "Coworking — Café Cursor Yaoundé, avril 2026",
+        "altEn": "People working on laptops, Cursor banner, Café Cursor Yaoundé",
+        "captionEn": "Coworking — Café Cursor Yaoundé, April 2026"
+      },
+      {
+        "src": "/gallery/events/cafe-cursor-yaounde-2026-04-salle-banniere-cursor.webp",
+        "alt": "Salle du Café Cursor Yaoundé, écran de visio et bannière Cursor",
+        "caption": "La salle, avril 2026",
+        "altEn": "Café Cursor Yaoundé room, video call on screen and Cursor banner",
+        "captionEn": "The room, April 2026"
+      }
     ],
     "links": [
       {
-        "label": "Inscription Luma",
-        "href": "https://lu.ma/cursor-cameroun-01"
+        "label": "Page Luma",
+        "labelEn": "Luma page",
+        "href": "https://luma.com/fmolygtx"
+      }
+    ],
+    "en": {
+      "shortDescription": "Coworking, networking, and project building with Grok Build at La Maison du Café.",
+      "about": "On Saturday 18 April 2026, Café Cursor Yaoundé brought developers together at La Maison du Café, on Avenue de l'Indépendance. The afternoon mixed coworking, networking, and project building, with Grok Build (Cursor) as the main tool. It was the first Cursor event held in Cameroon.",
+      "venue": "La Maison du Café"
+    }
+  },
+  {
+    "slug": "mini-hackathon-1",
+    "name": "Mini Hackathon #1 · Site de la communauté",
+    "dateISO": "2026-04-06",
+    "startDateISO": "2026-04-06",
+    "endDateISO": "2026-05-10",
+    "city": "En ligne",
+    "venue": "En ligne",
+    "shortDescription": "Construire le site de la communauté Cursor Cameroun avec Grok Build.",
+    "status": "past",
+    "countInTotals": false,
+    "about": "Le Mini Hackathon #1 a produit le site de la communauté Cursor Cameroun. L'atelier s'est tenu en ligne, du 6 avril au 10 mai 2026, avec Grok Build (Cursor) comme outil de développement.",
+    "coverImage": "",
+    "projects": [
+      {
+        "label": "Dépôt du site",
+        "labelEn": "Site repository",
+        "href": "https://github.com/ABOGO-tech237/Cursor-Cameroun"
       }
     ],
     "gallery": [],
-    "coverImage": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1778332023/tiwnvanhbvjmxggugddp.jpg",
-    "about": "Le Café Cursor #02 est une rencontre mensuelle dédiée aux développeurs camerounais souhaitant maîtriser le développement assisté par l'IA avec Cursor. Au programme : démos en direct, mini-challenges en binôme, et partage de workflows. Accessible à tous les niveaux, du débutant à l'expert.",
-    "startTime": "09:00",
-    "endTime": "17:00"
+    "en": {
+      "name": "Mini Hackathon #1 · Community site",
+      "city": "Online",
+      "venue": "Online",
+      "shortDescription": "Build the Cursor Cameroun community site with Grok Build.",
+      "about": "Mini Hackathon #1 produced the Cursor Cameroun community site. The workshop ran online from 6 April to 10 May 2026, with Grok Build (Cursor) as the development tool."
+    }
+  },
+  {
+    "slug": "cursor-hackathon-00",
+    "name": "Cursor Hackathon — Journées Universitaires de l'Informatique · Yaoundé",
+    "dateISO": "2026-06-03",
+    "startDateISO": "2026-06-03",
+    "endDateISO": "2026-06-04",
+    "startTime": "11:00",
+    "endTime": "11:00",
+    "city": "Yaoundé",
+    "venue": "Université de Yaoundé 1",
+    "shortDescription": "Hackathon Grok Build pendant les Journées Universitaires de l'Informatique, à l'Université de Yaoundé 1.",
+    "status": "past",
+    "lumaUrl": "https://luma.com/j5oqd8os",
+    "about": "Du mercredi 3 juin 2026 à 11 h au jeudi 4 juin à 11 h, Cursor Cameroun a organisé un hackathon Grok Build pendant les Journées Universitaires de l'Informatique, à l'Université de Yaoundé 1 (Ngoa Ekelle). Les équipes, de 3 à 5 personnes, ont construit des projets avec Grok Build (Cursor). L'entrée était libre.",
+    "coverImage": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1778400636/fu0eskewcztbfmjerqo2.avif",
+    "links": [
+      {
+        "label": "Page Luma",
+        "labelEn": "Luma page",
+        "href": "https://luma.com/j5oqd8os"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283820/WhatsApp_Image_2026-07-17_at_11.19.06_AM_ouwcuk.jpg",
+        "alt": "Photo du Cursor Hackathon aux Journées Universitaires de l'Informatique, Yaoundé, juin 2026",
+        "caption": "Cursor Hackathon, juin 2026",
+        "altEn": "Photo from the Cursor Hackathon at the University Computer Science Days, Yaoundé, June 2026",
+        "captionEn": "Cursor Hackathon, June 2026"
+      },
+      {
+        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283817/WhatsApp_Image_2026-07-17_at_11.19.07_AM_cp0spk.jpg",
+        "alt": "Photo du Cursor Hackathon, Yaoundé, juin 2026",
+        "caption": "Cursor Hackathon, juin 2026",
+        "altEn": "Photo from the Cursor Hackathon, Yaoundé, June 2026",
+        "captionEn": "Cursor Hackathon, June 2026"
+      },
+      {
+        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283818/WhatsApp_Image_2026-07-17_at_11.19.071_AM_f5da7l.jpg",
+        "alt": "Photo du Cursor Hackathon, Yaoundé, juin 2026",
+        "caption": "Cursor Hackathon, juin 2026",
+        "altEn": "Photo from the Cursor Hackathon, Yaoundé, June 2026",
+        "captionEn": "Cursor Hackathon, June 2026"
+      },
+      {
+        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283817/WhatsApp_Image_2026-07-17_at_11.19.072_AM_jaw7dm.jpg",
+        "alt": "Photo du Cursor Hackathon, Yaoundé, juin 2026",
+        "caption": "Cursor Hackathon, juin 2026",
+        "altEn": "Photo from the Cursor Hackathon, Yaoundé, June 2026",
+        "captionEn": "Cursor Hackathon, June 2026"
+      },
+      {
+        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283817/WhatsApp_Image_2026-07-17_at_11.199.06_AM_r4olrf.jpg",
+        "alt": "Photo du Cursor Hackathon, Yaoundé, juin 2026",
+        "caption": "Cursor Hackathon, juin 2026",
+        "altEn": "Photo from the Cursor Hackathon, Yaoundé, June 2026",
+        "captionEn": "Cursor Hackathon, June 2026"
+      },
+      {
+        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283816/WhatsApp_Image_2026-07-17_at_11.19.05_AM_x8ggan.jpg",
+        "alt": "Photo du Cursor Hackathon, Yaoundé, juin 2026",
+        "caption": "Cursor Hackathon, juin 2026",
+        "altEn": "Photo from the Cursor Hackathon, Yaoundé, June 2026",
+        "captionEn": "Cursor Hackathon, June 2026"
+      },
+      {
+        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283816/WhatsApp_Image_2026-07-17_at_11.19.081_AM_ct3773.jpg",
+        "alt": "Photo du Cursor Hackathon, Yaoundé, juin 2026",
+        "caption": "Cursor Hackathon, juin 2026",
+        "altEn": "Photo from the Cursor Hackathon, Yaoundé, June 2026",
+        "captionEn": "Cursor Hackathon, June 2026"
+      },
+      {
+        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283816/WhatsApp_Image_2026-07-17_at_11.198.06_AM_wwzrak.jpg",
+        "alt": "Photo du Cursor Hackathon, Yaoundé, juin 2026",
+        "caption": "Cursor Hackathon, juin 2026",
+        "altEn": "Photo from the Cursor Hackathon, Yaoundé, June 2026",
+        "captionEn": "Cursor Hackathon, June 2026"
+      },
+      {
+        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283816/WhatsApp_Image_2026-07-17_at_11.19.08_AM_aeoqqc.jpg",
+        "alt": "Photo du Cursor Hackathon, Yaoundé, juin 2026",
+        "caption": "Cursor Hackathon, juin 2026",
+        "altEn": "Photo from the Cursor Hackathon, Yaoundé, June 2026",
+        "captionEn": "Cursor Hackathon, June 2026"
+      }
+    ],
+    "en": {
+      "name": "Cursor Hackathon — University Computer Science Days · Yaoundé",
+      "venue": "University of Yaoundé 1",
+      "shortDescription": "Grok Build hackathon during the University Computer Science Days, at the University of Yaoundé 1.",
+      "about": "From Wednesday 3 June 2026 at 11:00 to Thursday 4 June at 11:00, Cursor Cameroun ran a Grok Build hackathon during the Journées Universitaires de l'Informatique, at the University of Yaoundé 1 (Ngoa Ekelle). Teams of 3 to 5 built projects with Grok Build (Cursor). Entry was free."
+    }
   },
   {
     "slug": "night-of-code-yaounde-01",
@@ -37,211 +174,265 @@
     "endDateISO": "2026-07-16",
     "city": "Yaoundé",
     "venue": "EasyOffice",
-    "shortDescription": "Soirée coding : construire un produit complet avec Cursor, en équipe.",
-    "participants": 60,
+    "shortDescription": "Nuit de code à Yaoundé : construire un produit en équipe avec Grok Build.",
     "status": "past",
     "lumaUrl": "https://luma.com/vtf4mmhg",
-    "about": "Code Night #1 est une nuit de développement intensif organisée à Yaoundé dans le cadre du programme Cursor Community.\n\nLe 11 Mai, 60 développeurs — étudiants, juniors et seniors — se réunissent dans un espace de coworking pour construire des projets open source en équipe, en utilisant Cursor Pro.\n\nPas de slides. Pas de workshops. On code. Après une phase de networking et de formation des équipes, chaque groupe définit son projet, son architecture et son MVP, puis entre en phase de build pendant toute la nuit.\n\nÀ 6h du matin, chaque équipe présente une démo live de son projet. L'objectif est simple : montrer ce qu'un développeur assisté par l'IA peut réellement construire en quelques heures.",
-    "gallery": [],
+    "about": "La Night of Code #01 s'est tenue à EasyOffice, à Yaoundé, dans la nuit du 15 au 16 juillet 2026. Les équipes ont construit des projets avec Grok Build (Cursor), puis présenté une démo au matin.",
     "coverImage": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1778389986/gpfezyitrgmc9ozb48ov.avif",
-    "startTime": "09:00",
-    "endTime": "17:00"
-  },
-  {
-    "slug": "mini-hackathon-1",
-    "name": "Mini Hackathon #1 · Site officiel",
-    "dateISO": "2026-04-06",
-    "startDateISO": "2026-04-06",
-    "endDateISO": "2026-05-10",
-    "city": "En ligne",
-    "shortDescription": "Construire le site officiel de la communauté Cursor Cameroun en une semaine.",
-    "participants": 25,
-    "status": "past",
-    "projects": [
-      {
-        "label": "Repo du site",
-        "href": "https://github.com/cursor-cameroun/official-site"
-      }
-    ],
-    "links": [
-      {
-        "label": "Cahier des charges",
-        "href": "/"
-      }
-    ],
-    "gallery": [
-      {
-        "src": "/gallery/HOME.png",
-        "alt": "HOME",
-        "caption": "Session de travail collective — Mini Hackathon #1, mai 2026"
-      },
-      {
-        "src": "/gallery/ROADMAP.png",
-        "alt": "Mini Hackathon #1 · revue de code en binôme",
-        "caption": "Revue de code et retours — Mini Hackathon #1"
-      },
-      {
-        "src": "/gallery/EVENTS.png",
-        "alt": "Mini Hackathon #1 · démo finale du site",
-        "caption": "Démonstration finale du site — Mini Hackathon #1"
-      },
-      {
-        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1778319545/b1uw82ogezi5oovfzeou.png",
-        "alt": "cursor-code",
-        "caption": "Brainstorm avec Cursor"
-      }
-    ],
-    "venue": "",
-    "lumaUrl": "",
-    "coverImage": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1778319501/bdimu7c0dbklmxnn8mjb.png",
-    "about": "Le Mini Hackathon #1 est l'événement fondateur de Cursor Cameroun : construire le site officiel de la communauté en une semaine. Une quinzaine de développeurs ont collaboré à distance, en utilisant Cursor comme outil principal de développement, pour produire ce site que vous consultez en ce moment.",
-    "startTime": "09:00",
-    "endTime": "17:00"
-  },
-  {
-    "slug": "cafe-cursor-yaounde-00",
-    "name": "Café Cursor · Yaoundé #01",
-    "dateISO": "2026-04-17",
-    "startDateISO": "2026-04-17",
-    "endDateISO": "2026-04-17",
-    "city": "Yaoundé",
-    "shortDescription": "Construire le site officiel de la communauté Cursor Cameroun en une semaine.",
-    "participants": 25,
-    "status": "past",
-    "projects": [
-      {
-        "label": "Repo du site",
-        "href": "https://github.com/cursor-cameroun/official-site"
-      }
-    ],
-    "links": [
-      {
-        "label": "Cahier des charges",
-        "href": "/"
-      }
-    ],
-    "gallery": [
-      {
-        "src": "/gallery/session-travail.png",
-        "alt": "Café Cursor · Yaoundé #01 · session de travail collective",
-        "caption": "Session de travail collective — Café Cursor · Yaoundé #01, mai 2026"
-      },
-      {
-        "src": "/gallery/revue-code.png",
-        "alt": "Café Cursor · Yaoundé #01 · revue de code en binôme",
-        "caption": "Revue de code et retours — Café Cursor · Yaoundé #01"
-      },
-      {
-        "src": "/gallery/demo-finale.png",
-        "alt": "Café Cursor · Yaoundé #01 · démo finale du site",
-        "caption": "Démonstration finale du site — Café Cursor · Yaoundé #01"
-      }
-    ],
-    "venue": "Maison du café",
-    "lumaUrl": "",
-    "coverImage": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1778318854/on1mcb5by8tr4wvbgxoj.jpg",
-    "about": "Le premier Café Cursor de Yaoundé a réuni des développeurs passionnés autour de Cursor. L'événement a été l'occasion de présenter les fonctionnalités clés de l'outil, d'échanger des astuces et de mettre en place les bases de la communauté camerounaise.",
-    "startTime": "09:00",
-    "endTime": "17:00"
-  },
-  {
-    "slug": "cafe-cursor-douala-01",
-    "name": "Café cursor Douala",
-    "dateISO": "2026-06-10",
-    "startDateISO": "2026-06-10",
-    "endDateISO": "2026-06-10",
-    "city": "Douala",
-    "venue": "Lieu à confirmer",
-    "shortDescription": "moment de detente et presentation",
-    "participants": 100,
-    "status": "upcoming",
-    "lumaUrl": "https://lu.ma/cursor-cameroun-01",
-    "about": "Le Café Cursor s'invite à Douala ! Ce premier événement dans la capitale économique du Cameroun rassemblera des développeurs pour une session de découverte et de présentation de Cursor, dans une ambiance détendue et conviviale.",
-    "startTime": "09:00",
-    "endTime": "17:00",
     "gallery": [],
-    "coverImage": ""
-  },
-  {
-    "slug": "cursor-hackathon-00",
-    "name": "Cursor Hackathon - Journées Universitaire de l'INformatique",
-    "startDateISO": "2026-06-03",
-    "endDateISO": "2026-06-03",
-    "startTime": "11:00",
-    "endTime": "18:59",
-    "city": "Yaounde",
-    "venue": "UY1",
-    "shortDescription": "Cursor Hackathon - Journées Universitaire de l'INformatique à l'Université de Yaounde 1",
-    "participants": 100,
-    "status": "past",
-    "lumaUrl": "https://luma.com/j5oqd8os",
-    "gallery": [
+    "links": [
       {
-        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283820/WhatsApp_Image_2026-07-17_at_11.19.06_AM_ouwcuk.jpg",
-        "alt": "IMG",
-        "caption": ""
-      },
-      {
-        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283817/WhatsApp_Image_2026-07-17_at_11.19.07_AM_cp0spk.jpg",
-        "alt": "IMG",
-        "caption": ""
-      },
-      {
-        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283818/WhatsApp_Image_2026-07-17_at_11.19.071_AM_f5da7l.jpg",
-        "alt": "IMG",
-        "caption": ""
-      },
-      {
-        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283817/WhatsApp_Image_2026-07-17_at_11.19.072_AM_jaw7dm.jpg",
-        "alt": "IMG",
-        "caption": ""
-      },
-      {
-        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283817/WhatsApp_Image_2026-07-17_at_11.199.06_AM_r4olrf.jpg",
-        "alt": "IMG",
-        "caption": ""
-      },
-      {
-        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283816/WhatsApp_Image_2026-07-17_at_11.19.05_AM_x8ggan.jpg",
-        "alt": "IMG",
-        "caption": ""
-      },
-      {
-        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283816/WhatsApp_Image_2026-07-17_at_11.19.081_AM_ct3773.jpg",
-        "alt": "IMG",
-        "caption": ""
-      },
-      {
-        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283816/WhatsApp_Image_2026-07-17_at_11.198.06_AM_wwzrak.jpg",
-        "alt": "IMG",
-        "caption": ""
-      },
-      {
-        "src": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784283816/WhatsApp_Image_2026-07-17_at_11.19.08_AM_aeoqqc.jpg",
-        "alt": "IMG",
-        "caption": ""
+        "label": "Page Luma",
+        "labelEn": "Luma page",
+        "href": "https://luma.com/vtf4mmhg"
       }
     ],
-    "coverImage": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1778400636/fu0eskewcztbfmjerqo2.avif",
-    "about": "Le Cursor Hackathon débarque à la Journée Universitaire de l'Informatique.\n\nC'est le plus grand événement tech universitaire du Cameroun — 5 grandes universités réunies, chercheurs, entrepreneurs, builders, développeurs juniors et seniors, et étudiants en informatique dans une même salle.\n\nCette année, le hackathon est entièrement organisé par Cursor Cameroun. Les équipes construisent des projets ambitieux avec Cursor. Les meilleurs repartent avec des prix.\n\nCe que tu vas vivre :\n\n→ Un hackathon compétitif avec Cursor pour tous les participants\n\n→ Des équipes de 3 à 5 personnes, des projets construits de zéro\n\n→ Des prix pour les meilleurs projets → Une communauté de développeurs de 5 universités camerounaises\n\n→ Du networking sérieux entre devs, chercheurs et entrepreneurs\n\nC'est gratuit. Viens avec ton laptop.",
-    "dateISO": "2026-06-03"
+    "en": {
+      "shortDescription": "A night of code in Yaoundé: build a product as a team with Grok Build.",
+      "about": "Night of Code #01 took place at EasyOffice in Yaoundé, through the night of 15 to 16 July 2026. Teams built projects with Grok Build (Cursor), then gave a demo in the morning."
+    }
   },
   {
     "slug": "cursor-meetup-yaounde",
-    "name": "Cursor Meetup Yaounde",
+    "name": "Cursor Meetup Yaoundé",
+    "dateISO": "2026-07-18",
     "startDateISO": "2026-07-18",
     "endDateISO": "2026-07-18",
     "startTime": "13:30",
     "endTime": "17:15",
-    "city": "Yaounde",
-    "venue": "Amphi 300, UY1",
-    "shortDescription": "Rejoignez-nous le 18 juillet pour un meetup exclusif dédié à l’écosystème Cursor. Que vous soyez un utilisateur quotidien ou curieux de passer à la vitesse supérieure, nous allons explorer comment transformer votre workflow de développement.\n",
-    "participants": 130,
-    "status": "upcoming",
+    "city": "Yaoundé",
+    "venue": "Amphi 300, Université de Yaoundé 1",
+    "shortDescription": "Meetup Grok Build à Yaoundé : pratiques, SDK, protocole MCP et façon de construire des applications.",
+    "status": "past",
     "lumaUrl": "https://luma.com/cursor-65wa",
-    "gallery": [],
-    "coverImage": "https://res.cloudinary.com/dpsgcq2lm/image/upload/v1784281774/mcilz7r45skwdqpnwsrc.jpg",
-    "about": "Rejoignez-nous le 18 juillet pour un meetup exclusif dédié à l’écosystème Cursor. Que vous soyez un utilisateur quotidien ou curieux de passer à la vitesse supérieure, nous allons explorer comment transformer votre workflow de développement.\n\nAu programme :\n\nBest Practices : Maîtriser Cursor pour coder 10x plus vite.\n\nCursor SDK : Étendez les capacités de votre éditeur favori.\n\nProtocole MCP (Model Context Protocol) : Connectez vos données et vos outils à l’IA comme jamais auparavant.\n\nNouvelle Ère : Découverte d'une nouvelle méthodologie pour bâtir des applications modernes.\n\nPourquoi venir ?\nEn plus du networking avec d'autres passionnés, vous repartez peut-être avec des crédits Cursor ou des swags exclusifs !\n\nNe manquez pas ce rendez-vous pour redéfinir votre stack de demain.",
-    "dateISO": "2026-07-18"
+    "about": "Le samedi 18 juillet 2026, le Cursor Meetup Yaoundé s'est tenu à l'amphithéâtre 300 de l'Université de Yaoundé 1. Cette rencontre Grok Build a porté sur les pratiques de l'éditeur, le SDK, le protocole MCP et une façon de construire des applications.",
+    "coverImage": "/gallery/events/meetup-cursor-yaounde-2026-07-18-salle-conference.webp",
+    "gallery": [
+      {
+        "src": "/gallery/events/meetup-cursor-yaounde-2026-07-18-salle-conference.webp",
+        "alt": "Amphithéâtre du Cursor Meetup Yaoundé, intervenants à la tribune",
+        "caption": "Amphi 300 — Cursor Meetup Yaoundé, 18 juillet 2026",
+        "altEn": "Lecture hall at Cursor Meetup Yaoundé, speakers at the front",
+        "captionEn": "Lecture hall 300 — Cursor Meetup Yaoundé, 18 July 2026"
+      },
+      {
+        "src": "/gallery/events/meetup-cursor-yaounde-2026-07-18-equipe-banniere.webp",
+        "alt": "Équipe devant la bannière Cursor Meetup Yaoundé",
+        "caption": "L'équipe et la bannière, 18 juillet 2026",
+        "altEn": "Team in front of the Cursor Meetup Yaoundé banner",
+        "captionEn": "The team and the banner, 18 July 2026"
+      }
+    ],
+    "links": [
+      {
+        "label": "Page Luma",
+        "labelEn": "Luma page",
+        "href": "https://luma.com/cursor-65wa"
+      }
+    ],
+    "en": {
+      "venue": "Lecture hall 300, University of Yaoundé 1",
+      "shortDescription": "Grok Build meetup in Yaoundé: practices, the SDK, the MCP protocol, and a way to build applications.",
+      "about": "On Saturday 18 July 2026, Cursor Meetup Yaoundé was held in lecture hall 300 at the University of Yaoundé 1. This Grok Build gathering covered editor practices, the SDK, the MCP protocol, and a way to build applications."
+    }
+  },
+  {
+    "slug": "grok-bot-meetup-yaounde",
+    "name": "Grok Bot Meetup Yaoundé",
+    "dateISO": "2026-09-10",
+    "startDateISO": "2026-09-10",
+    "endDateISO": "2026-09-10",
+    "startTime": "11:30",
+    "endTime": "15:00",
+    "city": "Yaoundé",
+    "venue": "Inoni Tech (Bastos)",
+    "shortDescription": "Meetup pratique autour de Grok Bot, à Inoni Tech, à Bastos.",
+    "status": "past",
+    "lumaUrl": "https://luma.com/cursor-90pj",
+    "about": "Le jeudi 10 septembre 2026, de 11 h 30 à 15 h, le Grok Bot Meetup Yaoundé s'est tenu à Inoni Tech, à Bastos. Les co-hôtes étaient Elvira Bella Atentsa et Steploic Petnga Njemfa. Les interventions : Emmanuel Atangana, Marc-Loïc Abena (MAXA Tech Solutions) et Steploic Petnga Njemfa (Opus Krypto).",
+    "coverImage": "/gallery/events/grok-bot-meetup-yaounde-2026-09-10-public-salle.webp",
+    "gallery": [
+      {
+        "src": "/gallery/events/grok-bot-meetup-yaounde-2026-09-10-public-salle.webp",
+        "alt": "Salle du Grok Bot Meetup Yaoundé",
+        "caption": "La salle — Grok Bot Meetup Yaoundé, 10 septembre 2026",
+        "altEn": "Room at Grok Bot Meetup Yaoundé",
+        "captionEn": "The room — Grok Bot Meetup Yaoundé, 10 September 2026"
+      },
+      {
+        "src": "/gallery/events/grok-bot-meetup-yaounde-2026-09-10-public-projecteur.webp",
+        "alt": "Public et projecteur au Grok Bot Meetup Yaoundé",
+        "caption": "Projection — 10 septembre 2026",
+        "altEn": "Audience and projector at Grok Bot Meetup Yaoundé",
+        "captionEn": "Projection — 10 September 2026"
+      },
+      {
+        "src": "/gallery/events/grok-bot-meetup-yaounde-2026-09-10-intervenant-roll-ups.webp",
+        "alt": "Intervenant devant les roll-ups Grok Bot",
+        "caption": "Intervention — 10 septembre 2026",
+        "altEn": "Speaker in front of the Grok Bot roll-ups",
+        "captionEn": "Talk — 10 September 2026"
+      },
+      {
+        "src": "/gallery/events/grok-bot-meetup-yaounde-2026-09-10-groupe-participants.webp",
+        "alt": "Photo de groupe du Grok Bot Meetup Yaoundé",
+        "caption": "Photo de groupe — 10 septembre 2026",
+        "altEn": "Group photo at Grok Bot Meetup Yaoundé",
+        "captionEn": "Group photo — 10 September 2026"
+      }
+    ],
+    "links": [
+      {
+        "label": "Page Luma",
+        "labelEn": "Luma page",
+        "href": "https://luma.com/cursor-90pj"
+      }
+    ],
+    "en": {
+      "venue": "Inoni Tech (Bastos)",
+      "shortDescription": "A hands-on meetup around Grok Bot, at Inoni Tech in Bastos.",
+      "about": "On Thursday 10 September 2026, from 11:30 to 15:00, Grok Bot Meetup Yaoundé was held at Inoni Tech in Bastos. The co-hosts were Elvira Bella Atentsa and Steploic Petnga Njemfa. The talks: Emmanuel Atangana, Marc-Loïc Abena (MAXA Tech Solutions), and Steploic Petnga Njemfa (Opus Krypto)."
+    }
+  },
+  {
+    "slug": "cafe-cursor-douala-01",
+    "name": "Café Cursor Douala",
+    "dateISO": "2026-09-19",
+    "startDateISO": "2026-09-19",
+    "endDateISO": "2026-09-19",
+    "startTime": "10:00",
+    "endTime": "20:00",
+    "city": "Douala",
+    "venue": "Terrific Coffee, Bonamoussadi",
+    "shortDescription": "Trois sessions de coworking Grok Build à Terrific Coffee, Bonamoussadi.",
+    "status": "past",
+    "lumaUrl": "https://luma.com/cursor-nm86",
+    "about": "Le samedi 19 septembre 2026, Café Cursor Douala s'est tenu à Terrific Coffee, à Bonamoussadi. Trois sessions de coworking avec Grok Build (Cursor) : 10 h–13 h, 13 h 30–16 h 30 et 17 h–20 h. Alim Sahane a présenté AICD. Emmanuel Atangana a parlé des Cloud Agents.",
+    "program": [
+      "10h00 – 13h00 · Session du matin",
+      "13h30 – 16h30 · Session de l'après-midi",
+      "17h00 – 20h00 · Session du soir"
+    ],
+    "coverImage": "/gallery/events/cafe-cursor-douala-2026-09-19-travail-salle-1.webp",
+    "gallery": [
+      {
+        "src": "/gallery/events/cafe-cursor-douala-2026-09-19-travail-salle-1.webp",
+        "alt": "Salle de travail du Café Cursor Douala",
+        "caption": "Session de travail — Café Cursor Douala, 19 septembre 2026",
+        "altEn": "Working room at Café Cursor Douala",
+        "captionEn": "Working session — Café Cursor Douala, 19 September 2026"
+      },
+      {
+        "src": "/gallery/events/cafe-cursor-douala-2026-09-19-participants-ordinateurs.webp",
+        "alt": "Grande table et ordinateurs au Café Cursor Douala",
+        "caption": "Coworking — 19 septembre 2026",
+        "altEn": "Long table and laptops at Café Cursor Douala",
+        "captionEn": "Coworking — 19 September 2026"
+      },
+      {
+        "src": "/gallery/events/cafe-cursor-douala-2026-09-19-public-soiree.webp",
+        "alt": "Session du soir du Café Cursor Douala",
+        "caption": "Session du soir — 19 septembre 2026",
+        "altEn": "Evening session at Café Cursor Douala",
+        "captionEn": "Evening session — 19 September 2026"
+      },
+      {
+        "src": "/gallery/events/cafe-cursor-douala-2026-09-19-banniere-cursor.webp",
+        "alt": "Roll-up Cursor au Café Cursor Douala",
+        "caption": "Roll-up Cursor — 19 septembre 2026",
+        "altEn": "Cursor roll-up at Café Cursor Douala",
+        "captionEn": "Cursor roll-up — 19 September 2026"
+      },
+      {
+        "src": "/gallery/events/cafe-cursor-douala-2026-09-19-intervenant-scene.webp",
+        "alt": "Intervention au Café Cursor Douala",
+        "caption": "Intervention — 19 septembre 2026",
+        "altEn": "Talk at Café Cursor Douala",
+        "captionEn": "Talk — 19 September 2026"
+      }
+    ],
+    "links": [
+      {
+        "label": "Page Luma",
+        "labelEn": "Luma page",
+        "href": "https://luma.com/cursor-nm86"
+      }
+    ],
+    "en": {
+      "shortDescription": "Three Grok Build coworking sessions at Terrific Coffee, Bonamoussadi.",
+      "about": "On Saturday 19 September 2026, Café Cursor Douala was held at Terrific Coffee in Bonamoussadi. Three coworking sessions with Grok Build (Cursor): 10:00–13:00, 13:30–16:30, and 17:00–20:00. Alim Sahane presented AICD. Emmanuel Atangana spoke about Cloud Agents.",
+      "program": [
+        "10:00 – 13:00 · Morning session",
+        "13:30 – 16:30 · Afternoon session",
+        "17:00 – 20:00 · Evening session"
+      ]
+    }
+  },
+  {
+    "slug": "grok-bot-meetup-douala",
+    "name": "Grok Bot Meetup Douala X Kratos Pay",
+    "dateISO": "2026-12-19",
+    "startDateISO": "2026-12-19",
+    "endDateISO": "2026-12-19",
+    "startTime": "09:30",
+    "endTime": "16:00",
+    "city": "Douala",
+    "venue": "Amphithéâtre de Polytech Douala",
+    "shortDescription": "Samedi 19 décembre 2026, de 9 h 30 à 16 h, à l'amphithéâtre de Polytech Douala. Entrée libre.",
+    "status": "upcoming",
+    "lumaUrl": "https://luma.com/spacexai-b7hw",
+    "about": "Le samedi 19 décembre 2026, de 9 h 30 à 16 h, le Grok Bot Meetup Douala X Kratos Pay se tient à l'amphithéâtre de Polytech Douala (ENSPD). L'entrée est libre.\n\nHôtes : Emmanuel Atangana, Atangana Edzoa et Steploic Petnga Njemfa.\n\nLe programme affiché est celui du 2 décembre 2026. Des collations sont prévues pendant la journée. Les talks durent 25 minutes, sauf la présentation de Grok Bot (35 minutes) et le talk de Martin Rodrigue Atangana Ongolo (45 minutes). Chaque partenaire qui prend la parole dispose de 15 minutes.\n\nLots du concours de parrainage : 100 $ de crédits Grok Build, un an d'hébergement KmerHosting et un KYC allégé Kratos Pay pour les cinq meilleurs parrains. Le premier reçoit aussi un sac cadeau. Des t-shirts Kratos Pay sont prévus, et des stickers Grok Bot pour tout le monde. KmerHosting propose en plus le code GROKBOTDOUALA26, à −20 % jusqu'au 24 décembre 2026.\n\nPartenaires de la journée : Kratos Pay (partenaire principal), KmerHosting (lots), IndabaX Cameroon, O'Botama et ITSS.",
+    "program": [
+      "9h30 – 10h00 · Accueil et inscriptions",
+      "10h00 – 10h15 · Ouverture : vidéo de bienvenue de l'équipe HQ et mot de Steploic Petnga Njemfa, CEO d'Opus Krypto, Tech MC",
+      "10h15 – 10h30 · Présentation de Kratos Pay, partenaire principal, par le tech lead de Kratos Pay",
+      "10h30 – 11h05 · Présentation de Grok Bot : ce que c'est, ce qu'il sait faire, comment l'utiliser au quotidien — Rachid Alim Sahane, AI Engineer, SM Pronostic",
+      "11h05 – 11h20 · Démo live : Grok Build avec Grok Bot — Emmanuel Atangana, Build ambassador, part of the SpaceXSI Community",
+      "11h20 – 12h05 · « From AI Research to AI Product : Evaluation is all we need » — Martin Rodrigue Atangana Ongolo, Lead IA, Natural Solutions",
+      "12h05 – 12h40 · Atelier d'intégration des API de paiement — équipe Kratos Pay, partenaire principal",
+      "12h40 – 12h55 · Mot du partenaire : IndabaX Cameroon",
+      "12h55 – 13h20 · « De l'IA brute à la valeur : transformer l'intelligence artificielle en revenus » — Dr Hassan Rengou Mfouakie, CEO, World Youth Summit NPC",
+      "13h20 – 13h35 · Mot du partenaire : KmerHosting",
+      "13h35 – 14h00 · « Agentic AI for Operational Performance » — Ibrahim Mfouakie, CEO, y2Data et Singularis",
+      "14h00 – 14h15 · Mot du partenaire : O'Botama",
+      "14h15 – 14h40 · « You don't need to have started in tech » — Anahis Bukeh, Data Analyst",
+      "14h40 – 14h55 · Mot du partenaire : ITSS",
+      "14h55 – 15h10 · Panel de questions-réponses",
+      "15h10 – 15h20 · Remise des lots du concours de parrainage",
+      "15h20 – 15h30 · Photo de groupe",
+      "15h30 – 16h00 · Repas partagé et networking"
+    ],
+    "links": [
+      {
+        "label": "Carte « I will be here »",
+        "labelEn": "“I will be here” card",
+        "href": "/i-will-be-here"
+      }
+    ],
+    "en": {
+      "venue": "Polytech Douala lecture hall",
+      "shortDescription": "Saturday 19 December 2026, 9:30 to 16:00, at the Polytech Douala lecture hall. Free entry.",
+      "about": "On Saturday 19 December 2026, from 9:30 to 16:00, Grok Bot Meetup Douala X Kratos Pay is held at the Polytech Douala lecture hall (ENSPD). Entry is free.\n\nHosts: Emmanuel Atangana, Atangana Edzoa, and Steploic Petnga Njemfa.\n\nThe agenda below is the 2 December 2026 version. Snacks are planned through the day. Talks last 25 minutes, except the Grok Bot presentation (35 minutes) and Martin Rodrigue Atangana Ongolo's talk (45 minutes). Each partner who speaks has 15 minutes.\n\nReferral-contest prizes: $100 in Grok Build credits, one year of KmerHosting hosting, and lighter Kratos Pay KYC for the five top referrers. First place also receives a gift bag. Kratos Pay t-shirts are planned, and Grok Bot stickers for everyone. KmerHosting also offers the code GROKBOTDOUALA26, 20% off until 24 December 2026.\n\nPartners for the day: Kratos Pay (lead partner), KmerHosting (prizes), IndabaX Cameroon, O'Botama, and ITSS.",
+      "program": [
+        "9:30 – 10:00 · Welcome and check-in",
+        "10:00 – 10:15 · Opening: HQ welcome video and remarks by Steploic Petnga Njemfa, CEO of Opus Krypto, Tech MC",
+        "10:15 – 10:30 · Kratos Pay, lead partner, presented by the Kratos Pay tech lead",
+        "10:30 – 11:05 · Grok Bot: what it is, what it can do, how to use it day to day — Rachid Alim Sahane, AI Engineer, SM Pronostic",
+        "11:05 – 11:20 · Live demo: Grok Build with Grok Bot — Emmanuel Atangana, Build ambassador, part of the SpaceXSI Community",
+        "11:20 – 12:05 · “From AI Research to AI Product: Evaluation is all we need” — Martin Rodrigue Atangana Ongolo, Lead IA, Natural Solutions",
+        "12:05 – 12:40 · Payment API integration workshop — Kratos Pay team, lead partner",
+        "12:40 – 12:55 · Partner remarks: IndabaX Cameroon",
+        "12:55 – 13:20 · “From raw AI to value: turning artificial intelligence into revenue” — Dr Hassan Rengou Mfouakie, CEO, World Youth Summit NPC",
+        "13:20 – 13:35 · Partner remarks: KmerHosting",
+        "13:35 – 14:00 · “Agentic AI for Operational Performance” — Ibrahim Mfouakie, CEO, y2Data and Singularis",
+        "14:00 – 14:15 · Partner remarks: O'Botama",
+        "14:15 – 14:40 · “You don't need to have started in tech” — Anahis Bukeh, Data Analyst",
+        "14:40 – 14:55 · Partner remarks: ITSS",
+        "14:55 – 15:10 · Question and answer panel",
+        "15:10 – 15:20 · Referral contest prizes",
+        "15:20 – 15:30 · Group photo",
+        "15:30 – 16:00 · Shared meal and networking"
+      ]
+    }
   }
 ]

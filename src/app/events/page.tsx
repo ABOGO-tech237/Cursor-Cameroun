@@ -1,9 +1,10 @@
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getOngoingEvents, getPastEvents, getUpcomingEvents } from "@/data/events";
+import { formatEventSchedule, getOngoingEvents, getPastEvents, getUpcomingEvents, localizeEvent } from "@/data/events";
 import { FadeIn, FadeInStagger } from "@/components/FadeIn";
 import Image from "next/image";
 import { MapPin } from "lucide-react";
+import { LINKS } from "@/data/links";
 
 export async function generateMetadata() {
   const t = await getTranslations();
@@ -42,12 +43,22 @@ export default async function EventsPage({
             {t("events.title")}
           </h1>
           <p className="text-sm text-text-2">{t("events.intro")}</p>
-          <Link
-            href="/i-will-be-here"
-            className="mt-2 inline-block text-sm text-text-2 underline decoration-border hover:text-text hover:decoration-text"
-          >
-            {t("events.cardLink")}
-          </Link>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            <Link
+              href="/i-will-be-here"
+              className="text-sm text-text-2 underline decoration-border hover:text-text hover:decoration-text"
+            >
+              {t("events.cardLink")}
+            </Link>
+            <a
+              href={LINKS.luma}
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm text-text-2 underline decoration-border hover:text-text hover:decoration-text"
+            >
+              {t("community.luma")}
+            </a>
+          </div>
         </header>
       </FadeIn>
 
@@ -90,17 +101,9 @@ export default async function EventsPage({
       </FadeIn>
 
       <FadeInStagger className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {events.map((e) => {
-          const startDate = new Date(e.startDateISO);
-          const endDate = new Date(e.endDateISO);
-          const monthShort = new Intl.DateTimeFormat(locale, { month: "short" }).format(startDate).toUpperCase();
-          const day = startDate.getDate().toString();
-          const startFullDate = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(startDate);
-          const endFullDate = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(endDate);
-          const fullDate =
-            e.startDateISO === e.endDateISO
-              ? startFullDate
-              : `${startFullDate} → ${endFullDate}`;
+        {events.map((event) => {
+          const e = localizeEvent(event, locale);
+          const { monthShort, day, fullDate, time } = formatEventSchedule(e, locale);
 
           return (
             <FadeIn key={e.slug}>
@@ -141,9 +144,7 @@ export default async function EventsPage({
                   </div>
                   <div className="flex flex-col justify-center py-0.5">
                     <span className="text-sm font-semibold text-text capitalize">{fullDate}</span>
-                    <span className="text-xs text-text-2">
-                      {e.startTime && e.endTime ? `${e.startTime} - ${e.endTime}` : e.startTime || e.endTime || ""}
-                    </span>
+                    <span className="text-xs text-text-2">{time}</span>
                   </div>
                 </div>
 
@@ -161,11 +162,6 @@ export default async function EventsPage({
                 </div>
               </div>
               
-              {e.participants ? (
-                <p className="mt-4 text-xs font-medium text-text-2">
-                  {e.participants} {t("events.participants")}
-                </p>
-              ) : null}
               <p className="mt-4 text-sm leading-6 text-text">{e.shortDescription}</p>
 
               <div className="mt-5 flex flex-wrap gap-2">
@@ -192,6 +188,8 @@ export default async function EventsPage({
           );
         })}
       </FadeInStagger>
+
+      {events.length === 0 ? <p className="text-sm text-text-2">{t("events.empty")}</p> : null}
     </div>
   );
 }

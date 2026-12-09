@@ -1,5 +1,6 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getMessages, getTimeZone, setRequestLocale } from "next-intl/server";
+import { getMessages, getTimeZone, getTranslations, setRequestLocale } from "next-intl/server";
 import { Footer } from "@/components/Footer";
 import { DocumentLang } from "@/components/DocumentLang";
 import { Navbar } from "@/components/Navbar";
@@ -12,6 +13,24 @@ function isLocale(value: string): value is Locale {
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return {
+    description: t("description"),
+    openGraph: {
+      title: t("siteName"),
+      description: t("description"),
+      locale: locale === "fr" ? "fr_FR" : "en_US",
+    },
+  };
 }
 
 export default async function LocaleLayout({

@@ -1,57 +1,55 @@
 import { eq } from "drizzle-orm";
-import { db } from "@/db";
+import { getDb, databaseUrl } from "@/db";
 import { events as eventsTable } from "@/db/schema";
+import {
+  eventsFromCatalog,
+  normalizeEvent,
+  type Event,
+} from "@/data/event-facts";
 
-export type EventStatus = "upcoming" | "past" | "ongoing";
+export type {
+  Event,
+  EventCopy,
+  EventGalleryImage,
+  EventLink,
+  EventStatus,
+} from "@/data/event-facts";
+export {
+  EVENT_TIME_ZONE,
+  RETIRED_EVENT_SLUGS,
+  calendarDate,
+  countsInTotals,
+  eventsFromCatalog,
+  formatEventSchedule,
+  localizeEvent,
+  normalizeEvent,
+  planEventSync,
+  statusFromDates,
+  todayISO,
+} from "@/data/event-facts";
 
-export type EventLink = {
-  label: string;
-  href: string;
-};
-
-export type Event = {
-  slug: string;
-  name: string;
-  dateISO: string; // kept for backward compatibility
-  startDateISO: string; // YYYY-MM-DD
-  endDateISO: string; // YYYY-MM-DD
-  startTime?: string; // HH:mm
-  endTime?: string; // HH:mm
-  city: string;
-  venue?: string;
-  shortDescription: string;
-  participants?: number;
-  status: EventStatus;
-  lumaUrl?: string;
-  program?: string[];
-  projects?: EventLink[];
-  links?: EventLink[];
-  gallery?: { src: string; alt: string; caption?: string }[];
-  coverImage?: string;
-  about?: string;
-};
-
-/** Assure la cohérence des champs de date (dateISO ↔ startDateISO ↔ endDateISO). */
-export function normalizeEvent(event: Partial<Event>): Event {
-  const fallbackDate = event.dateISO ?? "";
-  const startDateISO = event.startDateISO ?? fallbackDate;
-  const endDateISO = event.endDateISO ?? startDateISO;
-
-  return {
-    ...(event as Event),
-    dateISO: startDateISO,
-    startDateISO,
-    endDateISO,
-  };
+/**
+ * Le site en ligne lit Postgres. Sans URL, ou avec `EVENTS_SOURCE=json`,
+ * on sert `events.json` (développement, captures, build local).
+ * `EVENTS_SOURCE=db` force la base même sans repli.
+ */
+export function readsJsonCatalog(): boolean {
+  if (process.env.EVENTS_SOURCE === "json") return true;
+  if (process.env.EVENTS_SOURCE === "db") return false;
+  return !databaseUrl() && process.env.NODE_ENV !== "production";
 }
 
 export async function getEvents(): Promise<Event[]> {
-  const rows = await db.select().from(eventsTable);
+  if (readsJsonCatalog()) return eventsFromCatalog();
+  const rows = await getDb().select().from(eventsTable);
   return rows.map((row) => normalizeEvent(row.data));
 }
 
 export async function getEvent(slug: string): Promise<Event | null> {
-  const [row] = await db
+  if (readsJsonCatalog()) {
+    return eventsFromCatalog().find((event) => event.slug === slug) ?? null;
+  }
+  const [row] = await getDb()
     .select()
     .from(eventsTable)
     .where(eq(eventsTable.slug, slug))
@@ -61,35 +59,6 @@ export async function getEvent(slug: string): Promise<Event | null> {
 
 export async function eventExists(slug: string): Promise<boolean> {
   return (await getEvent(slug)) !== null;
-}
-
-/** Insère un nouvel événement. Retourne l'événement normalisé. */
-export async function createEvent(input: Event): Promise<Event> {
-  const event = normalizeEvent(input);
-  await db.insert(eventsTable).values(toRow(event));
-  return event;
-}
-
-/** Met à jour (merge) un événement existant. Retourne `null` si introuvable. */
-export async function updateEvent(
-  slug: string,
-  patch: Partial<Event>
-): Promise<Event | null> {
-  const current = await getEvent(slug);
-  if (!current) return null;
-
-  const merged = normalizeEvent({ ...current, ...patch, slug });
-  await db.update(eventsTable).set(toRow(merged)).where(eq(eventsTable.slug, slug));
-  return merged;
-}
-
-/** Supprime un événement. Retourne `true` si une ligne a été supprimée. */
-export async function deleteEvent(slug: string): Promise<boolean> {
-  const deleted = await db
-    .delete(eventsTable)
-    .where(eq(eventsTable.slug, slug))
-    .returning({ slug: eventsTable.slug });
-  return deleted.length > 0;
 }
 
 function toRow(event: Event) {
@@ -102,20 +71,45 @@ function toRow(event: Event) {
   };
 }
 
+/** Insère un nouvel événement. Le statut écrit est celui déduit des dates. */
+export async function createEvent(input: Event): Promise<Event> {
+  const event = normalizeEvent(input);
+  await getDb().insert(eventsTable).values(toRow(event));
+  return event;
+}
+
+/** Met à jour (merge) un événement existant. Retourne `null` si introuvable. */
+export async function updateEvent(slug: string, patch: Partial<Event>): Promise<Event | null> {
+  const current = await getEvent(slug);
+  if (!current) return null;
+  const merged = normalizeEvent({ ...current, ...patch, slug });
+  await getDb().update(eventsTable).set(toRow(merged)).where(eq(eventsTable.slug, slug));
+  return merged;
+}
+
+/** Supprime un événement. Retourne `true` si une ligne a été supprimée. */
+export async function deleteEvent(slug: string): Promise<boolean> {
+  const deleted = await getDb()
+    .delete(eventsTable)
+    .where(eq(eventsTable.slug, slug))
+    .returning({ slug: eventsTable.slug });
+  return deleted.length > 0;
+}
+
 export async function getUpcomingEvents(): Promise<Event[]> {
   return (await getEvents())
-    .filter((e) => e.status === "upcoming")
+    .filter((event) => event.status === "upcoming")
     .sort((a, b) => a.startDateISO.localeCompare(b.startDateISO));
 }
 
 export async function getOngoingEvents(): Promise<Event[]> {
   return (await getEvents())
-    .filter((e) => e.status === "ongoing")
+    .filter((event) => event.status === "ongoing")
     .sort((a, b) => a.startDateISO.localeCompare(b.startDateISO));
 }
 
 export async function getPastEvents(): Promise<Event[]> {
   return (await getEvents())
-    .filter((e) => e.status === "past")
+    .filter((event) => event.status === "past")
     .sort((a, b) => b.endDateISO.localeCompare(a.endDateISO));
 }

@@ -1,17 +1,19 @@
 {
   "meta": {
-    "siteName": "Cursor Cameroon",
-    "tagline": "The official Cursor community in Cameroon.",
-    "description": "Events, nationwide roadmap, open-source projects, and how to join Cursor Cameroon."
+    "siteName": "Cursor Cameroun",
+    "tagline": "SpaceXSI for Cameroon, part of The SpaceXSI Community",
+    "description": "Events, a territorial roadmap, and open-source projects from SpaceXSI for Cameroon, part of The SpaceXSI Community."
   },
   "footer": {
-    "description": "The official Cursor community in Cameroon. We bring together AI-assisted development enthusiasts to build the future of African tech.",
+    "description": "SpaceXSI for Cameroon, part of The SpaceXSI Community. We bring together AI-assisted development enthusiasts to build the future of African tech.",
+    "github": "GitHub repository",
+    "whatsapp": "WhatsApp group",
     "community": "Community",
     "contact": "Contact",
-    "location": "Cameroon · Yaounde & Douala",
+    "location": "Cameroon · Yaoundé & Douala",
     "writeUs": "Write to us",
     "rights": "All rights reserved.",
-    "line": "Brand: official files from cursor.com/brand",
+    "line": "Visuals: cursor.com/brand",
     "admin": "ALD",
     "privacy": "Privacy"
   },
@@ -33,16 +35,17 @@
     "contact": "Contact"
   },
   "home": {
-    "heroTitle": "Cursor Cameroon",
+    "heroTitle": "Cursor Cameroun",
     "heroSubtitle": "Build faster, together, with AI.",
     "heroCta": "Join WhatsApp",
+    "statsMembersValue": "1000+",
     "statsMembers": "members",
     "statsEvents": "events",
     "statsCities": "cities covered",
     "sectionAboutTitle": "About",
-    "sectionAboutBody": "Cursor Cameroon brings together developers of all levels around AI-assisted development. We run meetups, Cursor cafés, nights of code, and hackathons across the country.",
+    "sectionAboutBody": "Cursor Cameroun brings together developers of all levels around AI-assisted development. We run Grok Bot and Grok Build meetups, nights of code, and hackathons across the country.",
     "sectionNextEventsTitle": "Upcoming events",
-    "upcomingHintSome": "Next 3 events.",
+    "upcomingHintSome": "{count, plural, one {Next # event.} other {Next # events.}}",
     "upcomingHintNone": "New events coming soon.",
     "sectionPastHighlightsTitle": "Highlights",
     "closingCtaTitle": "Ready to join the community?",
@@ -57,7 +60,6 @@
     "past": "Past",
     "register": "Register (Luma)",
     "viewDetails": "View details",
-    "participants": "participants",
     "statusUpcoming": "Upcoming",
     "statusOngoing": "Ongoing",
     "statusPast": "Completed",
@@ -67,7 +69,8 @@
     "detailPhotos": "Photos",
     "addressOnRegistration": "Register to view address",
     "detailAbout": "About this event",
-    "cardLink": "Make an “I will be here” card"
+    "cardLink": "Make an “I will be here” card",
+    "empty": "No events in this list."
   },
   "gallery": {
     "title": "Gallery",
@@ -125,25 +128,33 @@
     "cityEventsEmpty": "No events listed yet.",
     "selectedCityLabel": "Selected city:",
     "timelineTitle": "Timeline",
-    "progressTitle": "Progress"
+    "progressTitle": "Progress",
+    "goals": {
+      "cities": "Cities covered",
+      "events": "Events held",
+      "members": "Members",
+      "membersValue": "1000+"
+    }
   },
   "community": {
     "title": "Community",
-    "subtitle": "Mission, values, official links, and open-source projects.",
+    "subtitle": "Mission, values, community links, and open-source projects.",
     "missionTitle": "Mission & values",
     "joinTitle": "How to join",
     "githubTitle": "Open Source",
     "linksTitle": "Links",
-    "mission1": "Learn and share Cursor workflows, from beginner to expert.",
+    "mission1": "Learn and share Grok Build workflows, from beginner to expert.",
+    "teamTitle": "Team",
+    "teamLead": "SpaceXSI for Cameroon, part of The SpaceXSI Community.",
     "mission2": "Build real projects (meetups, nights of code, hackathons).",
     "mission3": "Grow nationwide presence (cities and regions).",
     "mission4": "Promote open source and collaboration.",
     "joinBody": "The main community channel is WhatsApp. Join the group for announcements and participation.",
     "noProjects": "No projects listed yet.",
-    "orgGithub": "GitHub organization",
+    "orgGithub": "GitHub repository",
     "groupWhatsapp": "WhatsApp group",
     "linkedin": "LinkedIn",
-    "luma": "Luma Page"
+    "luma": "Luma calendar · Yaoundé"
   },
   "contact": {
     "title": "Contact",
@@ -159,6 +170,8 @@
     "errorTitle": "Error",
     "errorBody": "An error occurred while sending. Please try again.",
     "channelEmail": "Email",
+    "channelWrite": "Write",
+    "noPublicEmail": "There is no public address. Use the form on this page, or WhatsApp.",
     "channelWhatsapp": "WhatsApp",
     "channelLocation": "Location",
     "whatsappHint": "Join our community",
@@ -186,26 +199,26 @@
   "learn": {
     "kicker": "Community paths",
     "title": "Learn",
-    "description": "Paths written by Cursor Cameroon that lead to the Cursor course, without reusing its wording.",
-    "intro": "Four paths written here, to prepare a meetup or a solo session. Each one leads to the Cursor course. The explanations, examples, and videos stay on their site.",
+    "description": "Paths written by Cursor Cameroun that lead to the Grok Build course, without reusing its wording.",
+    "intro": "Four paths written here, to prepare a meetup or a solo session. Each one leads to the Grok Build course. The explanations, examples, and videos stay on their site.",
     "note": "These cards do not reproduce the course. They describe how we use it in Cameroon.",
-    "openCourse": "Open the Cursor course",
+    "openCourse": "Open the Grok Build course",
     "paths": {
       "model": {
         "title": "See what the model is looking at",
-        "body": "Before a suggestion, write down what is actually open: the file, its neighbors, the error on screen. If that context would not be enough for a teammate, it is not enough for the model. The official course explains how this works. This path is the pause we take first."
+        "body": "Before a suggestion, write down what is actually open: the file, its neighbors, the error on screen. If that context would not be enough for a teammate, it is not enough for the model. The Grok Build course explains how this works. This path is the pause we take first."
       },
       "diff": {
         "title": "One intention, one diff, one review",
-        "body": "State the intention in a sentence, ask for a bounded change, then read the diff the way you would read someone else's. Keep what you understand and drop the rest. The pace comes from our cafés, not from a script in the course."
+        "body": "State the intention in a sentence, ask for a bounded change, then read the diff the way you would read someone else's. Keep what you understand and drop the rest. The pace comes from our meetups, not from a script in the course."
       },
       "recover": {
         "title": "Three ways out when it drifts",
         "body": "If the proposal wanders, narrow the ask, point at an example already in the repo, or stop. Repeating the same sentence is not a path. Pick one of those three, then return to the course to see why it diverged."
       },
       "cafe": {
-        "title": "Bring one question to the next café",
-        "body": "Pick a snippet, place the tool's proposal beside it, and talk it through in Yaoundé, Douala, or online. The link opens the Cursor course. The conversation stays with the community."
+        "title": "Bring one question to the next meetup",
+        "body": "Pick a snippet, place the tool's proposal beside it, and talk it through in Yaoundé, Douala, or online. The link opens the Grok Build course. The conversation stays with the community."
       }
     }
   },
@@ -311,7 +324,7 @@
     "offers": {
       "venue": {
         "title": "Venue",
-        "body": "Host a meetup, a Cursor café, or a night of code. The form then asks for capacity, Wi-Fi and speed, backup power, projector, sound, and availability."
+        "body": "Host a meetup, a hackathon, or a night of code. The form then asks for capacity, Wi-Fi and speed, backup power, projector, sound, and availability."
       },
       "visibility": {
         "title": "Visibility",
@@ -463,7 +476,7 @@
     "pendingLabel": "To confirm",
     "intro": "This page describes how data sent through the Cursor Cameroun contact form, partnership form, and “I will be here” card form is processed. It is written with Cameroonian Law No. 2024/017 of 23 December 2024 relating to personal data protection in mind.",
     "disclaimer": "This text informs people who write through the form. It is not legal advice.",
-    "lawLink": "Official text (Presidency of the Republic)",
+    "lawLink": "Full text of the law (Presidency of the Republic)",
     "controllerTitle": "Who processes the data",
     "controllerBody": "The controller is the person or organisation that decides why and how messages are used. That identity is not settled for this site yet.",
     "controllerPending": "Identity of the controller: name, legal form, and address. To be confirmed before publication.",
@@ -485,7 +498,7 @@
     "partnersBody": "The Become a partner form sends the organisation name, the contact person's name, the WhatsApp number, the contact preference, the email address, the city, the country when the city is Diaspora, an optional link, the sector, the offers, the venue details if that offer is ticked, and a free-text note. It does not ask for a logo. This data is used to review the proposal and reply to it. It is emailed to the recipient configured for the site, through Resend, and it is not copied into the site database. The controller, the retention period, and the contact for deletion remain the items marked to confirm on this page.",
     "backToPartners": "Back to the partners form",
     "cardsTitle": "“I will be here” card",
-    "cardsBody": "The card form stores the name, the role, the badge (attendee or volunteer), the chosen Luma link (or the event link if it is empty), the time of validation, and the PNG file. That PNG contains the cropped photo. In development these files stay in a local folder on the server. In production they go to a private Vercel Blob store, visible to organizers signed in with the admin password. The public page does not publish these cards. The same rate limit, the same hidden field, and, when configured, the same Turnstile check as the other forms apply. How long the cards are kept is not set here.",
+    "cardsBody": "The card form stores the name, the role, the badge (attendee or volunteer), the chosen Luma link (or the event link if it is empty), the time of validation, and the PNG file. That PNG contains the cropped photo. These files are stored on the disk of the server that hosts the site. They are not public: only organizers signed in with the admin password can see them. External storage is used only when the server administrator has configured it. The public page does not publish these cards. The same rate limit, the same hidden field, and, when configured, the same Turnstile check as the other forms apply. How long the cards are kept is not set here.",
     "backToCards": "Back to the card form"
   }
 }

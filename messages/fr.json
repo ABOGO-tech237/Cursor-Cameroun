@@ -1,17 +1,19 @@
 {
   "meta": {
     "siteName": "Cursor Cameroun",
-    "tagline": "La communauté officielle Cursor au Cameroun.",
-    "description": "Événements, roadmap territoriale, projets open source et infos pour rejoindre Cursor Cameroun."
+    "tagline": "SpaceXSI for Cameroon, part of The SpaceXSI Community",
+    "description": "Événements, roadmap territoriale et projets open source de SpaceXSI for Cameroon, part of The SpaceXSI Community."
   },
   "footer": {
-    "description": "La communauté officielle Cursor au Cameroun. Nous rassemblons les passionnés de développement assisté par l'IA pour bâtir le futur de la tech africaine.",
+    "description": "SpaceXSI for Cameroon, part of The SpaceXSI Community. Nous rassemblons les passionnés de développement assisté par l'IA pour bâtir le futur de la tech africaine.",
+    "github": "Dépôt GitHub",
+    "whatsapp": "Groupe WhatsApp",
     "community": "Communauté",
     "contact": "Contact",
     "location": "Cameroun · Yaoundé & Douala",
     "writeUs": "Nous écrire",
     "rights": "Tous droits réservés.",
-    "line": "Marque : fichiers officiels cursor.com/brand",
+    "line": "Visuels : cursor.com/brand",
     "admin": "ALD",
     "privacy": "Confidentialité"
   },
@@ -36,13 +38,14 @@
     "heroTitle": "Cursor Cameroun",
     "heroSubtitle": "Construisons plus vite, ensemble, avec l’IA.",
     "heroCta": "Rejoindre WhatsApp",
+    "statsMembersValue": "plus de 1000",
     "statsMembers": "membres",
     "statsEvents": "événements",
     "statsCities": "villes couvertes",
     "sectionAboutTitle": "À propos",
-    "sectionAboutBody": "Cursor Cameroun rassemble des développeurs de tous niveaux autour du développement assisté par l’IA. Nous organisons des meetups, cafés Cursor, nights of code et hackathons à travers le pays.",
+    "sectionAboutBody": "Cursor Cameroun rassemble des développeurs de tous niveaux autour du développement assisté par l’IA. Nous organisons des meetups Grok Bot et Grok Build, des nights of code et des hackathons à travers le pays.",
     "sectionNextEventsTitle": "Prochains événements",
-    "upcomingHintSome": "3 prochains événements.",
+    "upcomingHintSome": "{count, plural, one {# prochain événement.} other {# prochains événements.}}",
     "upcomingHintNone": "Les prochains événements arrivent bientôt.",
     "sectionPastHighlightsTitle": "Highlights",
     "closingCtaTitle": "Prêt à rejoindre la communauté ?",
@@ -57,7 +60,6 @@
     "past": "Passés",
     "register": "S’inscrire (Luma)",
     "viewDetails": "Voir détails",
-    "participants": "participants",
     "statusUpcoming": "À venir",
     "statusOngoing": "En cours",
     "statusPast": "Terminé",
@@ -67,7 +69,8 @@
     "detailPhotos": "Photos",
     "addressOnRegistration": "S’inscrire pour voir l’adresse",
     "detailAbout": "À propos de cet événement",
-    "cardLink": "Préparer sa carte « I will be here »"
+    "cardLink": "Préparer sa carte « I will be here »",
+    "empty": "Aucun événement dans cette liste."
   },
   "gallery": {
     "title": "Galerie",
@@ -125,25 +128,33 @@
     "cityEventsEmpty": "Aucun événement listé pour le moment.",
     "selectedCityLabel": "Ville sélectionnée :",
     "timelineTitle": "Timeline",
-    "progressTitle": "Progression"
+    "progressTitle": "Progression",
+    "goals": {
+      "cities": "Villes couvertes",
+      "events": "Événements organisés",
+      "members": "Membres",
+      "membersValue": "plus de 1000"
+    }
   },
   "community": {
     "title": "Communauté",
-    "subtitle": "Mission, valeurs, liens officiels et projets open source.",
+    "subtitle": "Mission, valeurs, liens de la communauté et projets open source.",
     "missionTitle": "Mission & valeurs",
     "joinTitle": "Comment rejoindre",
     "githubTitle": "Open Source",
     "linksTitle": "Liens",
-    "mission1": "Apprendre et partager des workflows Cursor, du débutant à l’expert.",
+    "mission1": "Apprendre et partager des workflows Grok Build, du débutant à l’expert.",
+    "teamTitle": "Équipe",
+    "teamLead": "SpaceXSI for Cameroon, part of The SpaceXSI Community.",
     "mission2": "Construire des projets concrets (meetups, nights of code, hackathons).",
     "mission3": "Développer une présence territoriale (villes et régions).",
     "mission4": "Promouvoir l’open source et la collaboration.",
     "joinBody": "Le canal principal de la communauté est WhatsApp. Rejoignez le groupe pour recevoir les annonces et participer.",
     "noProjects": "Aucun projet listé pour le moment.",
-    "orgGithub": "Organisation GitHub",
+    "orgGithub": "Dépôt GitHub",
     "groupWhatsapp": "Groupe WhatsApp",
     "linkedin": "LinkedIn",
-    "luma": "Page Luma"
+    "luma": "Calendrier Luma · Yaoundé"
   },
   "contact": {
     "title": "Contact",
@@ -159,6 +170,8 @@
     "errorTitle": "Erreur",
     "errorBody": "Une erreur est survenue lors de l'envoi. Veuillez réessayer.",
     "channelEmail": "Email",
+    "channelWrite": "Écrire",
+    "noPublicEmail": "Pas d'adresse publique. Utilisez le formulaire de cette page, ou WhatsApp.",
     "channelWhatsapp": "WhatsApp",
     "channelLocation": "Localisation",
     "whatsappHint": "Rejoignez notre communauté",
@@ -186,26 +199,26 @@
   "learn": {
     "kicker": "Parcours de la communauté",
     "title": "Apprendre",
-    "description": "Parcours écrits par Cursor Cameroun pour rejoindre le cours Cursor, sans en reprendre les textes.",
-    "intro": "Quatre parcours rédigés ici, pour préparer un meetup ou une session solo. Chacun renvoie vers le cours Cursor. Les explications, les exemples et les vidéos restent sur leur site.",
+    "description": "Parcours écrits par Cursor Cameroun pour rejoindre le cours Grok Build, sans en reprendre les textes.",
+    "intro": "Quatre parcours rédigés ici, pour préparer un meetup ou une session solo. Chacun renvoie vers le cours Grok Build. Les explications, les exemples et les vidéos restent sur leur site.",
     "note": "Ces cartes ne reproduisent pas le cours. Elles décrivent la manière dont nous nous en servons au Cameroun.",
-    "openCourse": "Ouvrir le cours Cursor",
+    "openCourse": "Ouvrir le cours Grok Build",
     "paths": {
       "model": {
         "title": "Voir ce que le modèle a sous les yeux",
-        "body": "Avant une suggestion, on note ce qui est ouvert : le fichier, ses voisins, l'erreur affichée. Si ce contexte ne suffirait pas à un pair, il ne suffit pas au modèle. Le cours officiel explique le fonctionnement. Ici, on s'impose d'abord cette pause."
+        "body": "Avant une suggestion, on note ce qui est ouvert : le fichier, ses voisins, l'erreur affichée. Si ce contexte ne suffirait pas à un pair, il ne suffit pas au modèle. Le cours Grok Build explique le fonctionnement. Ici, on s'impose d'abord cette pause."
       },
       "diff": {
         "title": "Une intention, un diff, une relecture",
-        "body": "On écrit l'intention en une phrase, on demande un changement borné, puis on lit le diff comme celui d'une autre personne. On garde ce qui est compris et on écarte le reste. Le rythme vient de nos cafés, pas d'un script du cours."
+        "body": "On écrit l'intention en une phrase, on demande un changement borné, puis on lit le diff comme celui d'une autre personne. On garde ce qui est compris et on écarte le reste. Le rythme vient de nos meetups, pas d'un script du cours."
       },
       "recover": {
         "title": "Trois sorties quand ça dérape",
         "body": "Si la proposition s'éloigne, on rétrécit la demande, on montre un exemple déjà dans le dépôt, ou on s'arrête. Répéter la même phrase n'est pas un parcours. On choisit une de ces trois sorties, puis on revient au cours pour comprendre l'écart."
       },
       "cafe": {
-        "title": "Apporter une question au prochain café",
-        "body": "On choisit un extrait, on place à côté ce que l'outil a proposé, et on en discute à Yaoundé, à Douala ou en ligne. Le lien ouvre le cours Cursor. La conversation reste dans la communauté."
+        "title": "Apporter une question au prochain meetup",
+        "body": "On choisit un extrait, on place à côté ce que l'outil a proposé, et on en discute à Yaoundé, à Douala ou en ligne. Le lien ouvre le cours Grok Build. La conversation reste dans la communauté."
       }
     }
   },
@@ -311,7 +324,7 @@
     "offers": {
       "venue": {
         "title": "Salle",
-        "body": "Accueillir un meetup, un café Cursor ou une nuit de code. Le formulaire demande alors la capacité, le wifi et son débit, l'électricité de secours, le projecteur, la sono et les disponibilités."
+        "body": "Accueillir un meetup, un hackathon ou une nuit de code. Le formulaire demande alors la capacité, le wifi et son débit, l'électricité de secours, le projecteur, la sono et les disponibilités."
       },
       "visibility": {
         "title": "Visibilité",
@@ -463,7 +476,7 @@
     "pendingLabel": "À confirmer",
     "intro": "Cette page décrit le traitement des données envoyées par les formulaires de contact, de partenariat et de carte « I will be here » du site Cursor Cameroun. Elle est rédigée au regard de la loi n° 2024/017 du 23 décembre 2024 relative à la protection des données à caractère personnel au Cameroun.",
     "disclaimer": "Ce texte informe les personnes qui écrivent via le formulaire. Ce n'est pas un avis juridique.",
-    "lawLink": "Texte officiel (Présidence de la République)",
+    "lawLink": "Texte de la loi (Présidence de la République)",
     "controllerTitle": "Qui traite les données",
     "controllerBody": "Le responsable du traitement est la personne ou l'organisation qui décide pourquoi et comment les messages sont utilisés. Cette identité n'est pas encore arrêtée pour ce site.",
     "controllerPending": "Identité du responsable du traitement : nom, forme et adresse. À faire confirmer avant publication.",
@@ -485,7 +498,7 @@
     "partnersBody": "Le formulaire Devenir partenaire transmet le nom de l'organisation, le nom de la personne à contacter, le numéro WhatsApp, la préférence de contact, l'adresse e-mail, la ville, le pays lorsque la ville est Diaspora, un lien facultatif, le secteur, les offres proposées, les informations de salle si cette offre est cochée, et un texte de précisions. Le logo n'est pas demandé. Ces données servent à examiner la proposition et à y répondre. Elles sont envoyées par e-mail au destinataire configuré pour le site, via Resend, et ne sont pas copiées dans la base du site. Le responsable du traitement, la durée de conservation et le contact pour la suppression restent les mentions à confirmer de cette page.",
     "backToPartners": "Retour au formulaire partenaires",
     "cardsTitle": "Carte « I will be here »",
-    "cardsBody": "Le formulaire de carte enregistre le nom, le métier ou le rôle, le badge (participant ou bénévole), le lien Luma choisi (ou le lien de l’événement s’il est vide), l’heure de validation, et le fichier PNG. Ce PNG contient la photo cadrée. En développement, ces fichiers restent dans un dossier local du serveur. En production, ils sont déposés dans un store Vercel Blob privé, visible par les organisateurs connectés avec le mot de passe d’administration. La page publique ne publie pas ces cartes. La même limite de débit, le même champ invisible et, lorsqu’il est configuré, le même contrôle Turnstile que les autres formulaires s’appliquent. La durée de conservation n’est pas fixée ici.",
+    "cardsBody": "Le formulaire de carte enregistre le nom, le métier ou le rôle, le badge (participant ou bénévole), le lien Luma choisi (ou le lien de l’événement s’il est vide), l’heure de validation, et le fichier PNG. Ce PNG contient la photo cadrée. Ces fichiers sont enregistrés sur le disque du serveur qui héberge le site. Ils ne sont pas publics : seuls les organisateurs connectés avec le mot de passe d’administration peuvent les consulter. Un stockage externe n’est utilisé que si l’administrateur du serveur l’a configuré. La page publique ne publie pas ces cartes. La même limite de débit, le même champ invisible et, lorsqu’il est configuré, le même contrôle Turnstile que les autres formulaires s’appliquent. La durée de conservation n’est pas fixée ici.",
     "backToCards": "Retour au formulaire de carte"
   }
 }

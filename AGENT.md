@@ -21,8 +21,8 @@ Ce projet a été conçu et développé **intégralement avec Cursor**, conform�
 - `messages/` : Dictionnaires de traduction pour une I18n propre.
 
 ## Statut des Tâches
-- [x] Remplacer les liens officiels (WhatsApp, GitHub, LinkedIn).
-- [x] Intégrer les logos officiels Cursor.
+- [x] Remplacer les liens de la communauté (WhatsApp, GitHub, LinkedIn).
+- [x] Intégrer les logos Cursor.
 - [x] Sécuriser l'accès à la page Admin via `/login`.
 - [x] Redessiner le Footer pour un aspect plus professionnel.
 - [x] Ajouter le support des images par URL externe.

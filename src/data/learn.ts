@@ -1,5 +1,5 @@
-/** Parcours rédigés pour Cursor Cameroun. Le cours reste sur cursor.com/learn. */
-export const LEARN_COURSE_URL = "https://cursor.com/learn";
+/** Parcours rédigés pour Cursor Cameroun. cursor.com/learn redirige vers ce cours Grok Build. */
+export const LEARN_COURSE_URL = "https://docs.grok.com/build/agents-window/learn";
 
 export const learnPaths = [
   { id: "model", step: "01" },

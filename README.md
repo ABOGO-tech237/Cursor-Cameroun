@@ -1,6 +1,6 @@
-# 🇨🇲 Cursor Cameroun — Site Officiel
+# 🇨🇲 Cursor Cameroun
 
-Plateforme communautaire officielle de Cursor Cameroun
+Plateforme communautaire de Cursor Cameroun
 
 
 
@@ -24,7 +24,7 @@ Plateforme communautaire officielle de Cursor Cameroun
 
 ## Aperçu
 
-**Cursor Cameroun** est la communauté officielle des développeurs camerounais utilisant [Cursor](https://cursor.sh/) — l'éditeur de code assisté par IA. Ce site centralise les événements, la galerie de projets, la roadmap communautaire et les ressources pour rejoindre la communauté.
+**Cursor Cameroun** est le site de SpaceXSI for Cameroon, part of The SpaceXSI Community. Il rassemble les développeurs camerounais autour de Grok Build (Cursor) et de Grok Bot. Ce site centralise les événements, la galerie, la roadmap et les ressources pour rejoindre la communauté.
 
 > Projet né lors du **Mini Hackathon #1** de Cursor Cameroun.
 
@@ -47,7 +47,7 @@ Plateforme communautaire officielle de Cursor Cameroun
 
 ## Charte graphique
 
-La palette est **Noir / Blanc / Gris uniquement**, conforme au cahier des charges officiel.
+La palette est **Noir / Blanc / Gris uniquement**, conforme au cahier des charges.
 
 Les tokens CSS sont définis dans [src/app/globals.css](src/app/globals.css).
 
@@ -66,7 +66,7 @@ Les tokens CSS sont définis dans [src/app/globals.css](src/app/globals.css).
 - [x] Gestion d'états d'événements : `upcoming`, `ongoing`, `past`
 - [x] SEO : sitemap dynamique + robots.txt
 - [x] Metadata optimisée sur toutes les pages principales
-- [x] Intégration des liens officiels (WhatsApp / GitHub org / LinkedIn)
+- [x] Intégration des liens de la communauté (WhatsApp / GitHub / LinkedIn)
 - [x] Migration images WebP/AVIF (en cours sur certaines sources)
 - [x] Carte Cameroun — enrichissement "10 régions" à finaliser
 
@@ -129,7 +129,7 @@ Copier `.env.example` en `.env`. Le fichier `.env` ne se commite pas. `.env.exam
 | `BLOB_ACCESS` | `private` (recommandé) ou `public`. Déduit du jeton si la variable est vide. |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Clé site Cloudflare Turnstile (widget **Invisible**). |
 | `TURNSTILE_SECRET_KEY` | Secret serveur Turnstile. La vérification n'est active que si **les deux** clés sont définies. Une seule des deux est une erreur de configuration (`503`). |
-| `DATABASE_URL` | Postgres des événements. Les formulaires ne s'en servent pas, mais le client est importé au démarrage : sans cette variable, `next build` s'arrête. |
+| `DATABASE_URL` | Postgres des événements. En production, les pages lisent cette base. Sans URL, le développement retombe sur `src/data/events.json`. La mise à jour de la base se fait avec `npm run db:sync` (dry-run) puis `npm run db:sync -- --apply`. |
 | `POSTGRES_URL` | Alias poolé de la base, posé par l'intégration Vercel / Neon. Utilisé si `DATABASE_URL` est vide (`src/db/index.ts`). |
 | `POSTGRES_URL_NON_POOLING` | Alias de la connexion directe (hors pooler). Équivalent de `DATABASE_URL_UNPOOLED`. |
 | `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Cloud name Cloudinary pour l'upload d'images d'événements dans l'admin. L'upload est ignoré si la variable est vide. |
@@ -178,7 +178,7 @@ cursor-cameroun/
 
 ## Conformité CDC
 
-Conformité au Cahier des Charges officiel (v2.0) :
+Conformité au cahier des charges (v2.0) :
 
 | Exigence | Statut |
 | --- | --- |
